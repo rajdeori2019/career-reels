@@ -4,6 +4,9 @@ Every rendered reel gets a row here, pushed to GitHub right after the render (SO
 
 | Date | Reel | Handle | Base + extra styles | Background | Status | Spec |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-30 | V10_Shortlisted_But_Lost_Money | @iamprafz | Energy v3 + B7, X3, K7, B5, K6, E2 | Navy studio + ink/stripes pop-outs | Delivered | `specs/V10_Shortlisted_But_Lost_Money_spec.json` |
+| 2026-11-30 | V09_Salary_Negotiation_Verdict | @iamprafz | Energy v3 + K1, P5, X2, P1, B1, K5, E2 | Navy studio + ink pop-outs | Delivered | `specs/V09_Salary_Negotiation_Verdict_spec.json` |
+| 2026-11-30 | V08_First_Round_Salary_Mistake | @iamprafz | Energy v3 + H3, K2, X4, B8, H4, E2 | Navy studio + ink/stripes pop-outs | Delivered | `specs/V08_First_Round_Salary_Mistake_spec.json` |
 | 2026-11-28 | V07_Salary_Range_Mistake | @iamprafz | Energy v3 + H1, X2, M1, K6, E2 | Navy studio + ink/stripes pop-outs | Delivered | `specs/V07_Salary_Range_Mistake_spec.json` |
 | 2026-11-28 | V06_Notice_Period_Response_YT | @iamprafz | Energy v3 + H2, P3, B5, K6, R1 | Navy studio + stripes pop-outs | Delivered | `specs/V06_Notice_Period_Response_YT_spec.json` |
 | 2026-11-28 | V06_Notice_Period_Response_IG | @iamprafz | Energy v3 + H2, P3, B5, K6, R1, E2 | Navy studio + stripes pop-outs | Delivered | `specs/V06_Notice_Period_Response_IG_spec.json` |

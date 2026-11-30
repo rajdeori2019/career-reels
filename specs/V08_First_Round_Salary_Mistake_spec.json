@@ -1,0 +1,497 @@
+{
+ "speed": 1.2,
+ "look": {
+  "brightness": 0.045,
+  "contrast": 1.12,
+  "saturation": 1.15,
+  "vibrance": 0.2,
+  "gamma": 1.05,
+  "warm": 0.03,
+  "vignette": 0.2
+ },
+ "caption_style": {
+  "style": "minimal",
+  "y": 1480,
+  "size": 52,
+  "max_words": 5
+ },
+ "lufs": -14,
+ "sfx_db": -22,
+ "bg_replace": {
+  "mode": "image",
+  "image": "tools/templates/bgA.png",
+  "clip": [
+   0.4,
+   0.85
+  ],
+  "feather": 2,
+  "band": 71,
+  "spill_ratio": 1.5
+ },
+ "zoom_levels": [
+  [
+   1.08,
+   1.1
+  ],
+  [
+   1.1,
+   1.12
+  ]
+ ],
+ "time_base": "source",
+ "reel": "V08_First_Round_Salary_Mistake",
+ "source": "Raw Videos/2026-W48 Salary + Notice/V08_H03_M1_CTA_A_source.mp4 (tools/assemble.py: H03 + M1 + CTA_A)",
+ "approvals": {
+  "gate1": "2026-11-30 16:18 IST user: \"ok. go with your recommendation\" (Gate 1: V08 H03 take 2 + M1 + CTA_A; V09 H03 + M2 takes as recommended, \"approved budget\", \"nahi bataya\"; V10 H04 take 2 \"phir bhi\"; M1 line \"Recruiter 18 lakh padhta hai ya 22 lakh? Socho.\" captioned)",
+  "gate2": "2026-11-30 17:29 IST user: \"ok render\" after full storyboards V08, V09, V10 (no B-roll)"
+ },
+ "segments": [
+  [
+   15.23,
+   16.21
+  ],
+  [
+   16.56,
+   19.22
+  ],
+  [
+   23.85,
+   26.79
+  ],
+  [
+   34.68,
+   35.34
+  ],
+  [
+   35.8,
+   38.38
+  ],
+  [
+   38.96,
+   39.48
+  ],
+  [
+   43.64,
+   44.42
+  ],
+  [
+   44.79,
+   45.65
+  ],
+  [
+   55.21,
+   57.98
+  ],
+  [
+   64.46,
+   66.92
+  ],
+  [
+   73.34,
+   75.01
+  ],
+  [
+   81.12,
+   83.48
+  ],
+  [
+   99.64,
+   103.47
+  ],
+  [
+   111.96,
+   114.68
+  ],
+  [
+   118.84,
+   123.37
+  ]
+ ],
+ "captions": [
+  {
+   "from": 15.23,
+   "to": 19.22,
+   "text": "Round one mein HR ko ye numbers mat bolna."
+  },
+  {
+   "from": 23.85,
+   "to": 26.79,
+   "text": "Aapne likha 18 lakh se 22 lakh."
+  },
+  {
+   "from": 34.68,
+   "to": 35.34,
+   "text": "Recruiter"
+  },
+  {
+   "from": 35.8,
+   "to": 38.38,
+   "text": "18 lakh padhta hai ya 22 lakh?"
+  },
+  {
+   "from": 38.96,
+   "to": 39.48,
+   "text": "Socho."
+  },
+  {
+   "from": 43.64,
+   "to": 45.65,
+   "text": "Sirf 18 lakh."
+  },
+  {
+   "from": 55.21,
+   "to": 57.98,
+   "text": "Offer aksar wahin se shuru hota hai."
+  },
+  {
+   "from": 64.46,
+   "to": 66.92,
+   "text": "Round one mein bas ye poocho."
+  },
+  {
+   "from": 73.34,
+   "to": 75.01,
+   "text": "Approved budget kya hai?"
+  },
+  {
+   "from": 81.12,
+   "to": 83.48,
+   "text": "Us hisaab se number doonga."
+  },
+  {
+   "from": 99.64,
+   "to": 103.47,
+   "text": "Agli baar form pe 18 lakh se 22 lakh mat likhna."
+  },
+  {
+   "from": 112.01,
+   "to": 114.63,
+   "text": "Apni expected CTC comment karo,"
+  },
+  {
+   "from": 118.89,
+   "to": 122.1,
+   "text": "aur main bataunga: shortlist ya reject."
+  }
+ ],
+ "elements": [
+  {
+   "type": "pop_bg",
+   "pattern": "ink",
+   "from": 15.23,
+   "to": 19.22,
+   "doodles": false
+  },
+  {
+   "type": "rising_headline",
+   "text": "YE NUMBERS\nMAT BOLNA",
+   "key": "MAT BOLNA",
+   "from": 15.23,
+   "to": 19.22,
+   "y": 290,
+   "size": 110
+  },
+  {
+   "type": "build_card",
+   "title": "Salary range",
+   "subtitle": "Example form entry",
+   "icon": "₹",
+   "chips": [
+    {
+     "text": "18 lakh",
+     "at": 24.12
+    },
+    {
+     "text": "22 lakh",
+     "at": 25.37
+    }
+   ],
+   "badge": {
+    "text": "Pass",
+    "at": 26.12
+   },
+   "from": 23.85,
+   "to": 26.79,
+   "y": 300
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 35.8,
+   "to": 39.48,
+   "doodles": false
+  },
+  {
+   "type": "keyword",
+   "small": "recruiter kya padhta hai?",
+   "big": "18 YA 22?",
+   "at": 35.87,
+   "dur": 2.2,
+   "size": 130
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 55.21,
+   "to": 57.98,
+   "doodles": false
+  },
+  {
+   "type": "keyword",
+   "small": "offer aksar",
+   "big": "WAHIN SE",
+   "at": 55.47,
+   "dur": 1.9,
+   "size": 128
+  },
+  {
+   "type": "header",
+   "items": [
+    {
+     "num": "#1",
+     "text": "Round one",
+     "from": 64.46,
+     "to": 73.27
+    }
+   ],
+   "y": 150
+  },
+  {
+   "type": "keyword",
+   "small": "interview mein",
+   "big": "BUDGET?",
+   "at": 64.51,
+   "dur": 1.8,
+   "size": 137
+  },
+  {
+   "type": "typing_box",
+   "label": "Ask the recruiter",
+   "text": "Approved budget kya hai?",
+   "from": 73.34,
+   "to": 75.01,
+   "type_dur": 1.2,
+   "y": 380
+  },
+  {
+   "type": "keyword",
+   "small": "us hisaab se",
+   "big": "NUMBER",
+   "at": 81.12,
+   "dur": 1.7,
+   "size": 138
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 99.64,
+   "to": 103.47,
+   "doodles": false
+  },
+  {
+   "type": "keyword",
+   "small": "agli baar form pe",
+   "big": "MAT LIKHNA",
+   "at": 99.77,
+   "dur": 2,
+   "size": 110
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "ink",
+   "from": 111.96,
+   "to": 123.37,
+   "doodles": false
+  },
+  {
+   "type": "comment_keyword",
+   "keyword": "CTC",
+   "from": 112.27,
+   "y": 300
+  },
+  {
+   "type": "keyword",
+   "small": "aur main bataunga",
+   "big": "SHORTLIST YA REJECT?",
+   "at": 119.57,
+   "dur": 1.7,
+   "size": 92,
+   "color": "yellow",
+   "y": 1330,
+   "plate": true
+  },
+  {
+   "type": "steps",
+   "steps": [
+    {
+     "text": "Budget?",
+     "at": 73.34
+    },
+    {
+     "text": "Number",
+     "at": 81.12
+    }
+   ],
+   "from": 73.34,
+   "to": 83.48,
+   "y": 115
+  },
+  {
+   "type": "myth",
+   "myth": "18-22 lakh likho",
+   "truth": "Pehle budget\npoocho",
+   "from": 99.64,
+   "to": 103.47,
+   "strike_at": 100.27,
+   "truth_at": 100.97,
+   "y": 300
+  }
+ ],
+ "stickers": [
+  {
+   "kind": "question",
+   "from": 35.87,
+   "to": 38.37,
+   "x": 930,
+   "y": 1150
+  }
+ ],
+ "effects": [
+  {
+   "type": "glitch",
+   "at": 44.84,
+   "dur": 0.35
+  }
+ ],
+ "bigwords": [
+  {
+   "text": "SIRF 18 LAKH",
+   "at": 43.64,
+   "dur": 0.6,
+   "behind": true,
+   "size": 100,
+   "y": 390
+  }
+ ],
+ "shakes": [
+  45.24
+ ],
+ "broll": [],
+ "save": {
+  "at": 121.37,
+  "text": "Save & Share",
+  "share_icon": true,
+  "handle": "@iamprafz"
+ },
+ "style_codes": [
+  "H6",
+  "C5",
+  "L1",
+  "P6",
+  "B6",
+  "B9",
+  "B10",
+  "B11",
+  "E1",
+  "M3",
+  "S1",
+  "S2",
+  "G1",
+  "A1",
+  "H3",
+  "K2",
+  "X4",
+  "B8",
+  "H4",
+  "E2"
+ ],
+ "sfx": [
+  [
+   "whoosh",
+   15.23
+  ],
+  [
+   "tick",
+   23.85
+  ],
+  [
+   "tick",
+   24.12
+  ],
+  [
+   "tick",
+   25.37
+  ],
+  [
+   "whoosh",
+   35.8
+  ],
+  [
+   "pop",
+   35.87
+  ],
+  [
+   "pop",
+   43.64
+  ],
+  [
+   "pop",
+   45.24
+  ],
+  [
+   "whoosh",
+   55.21
+  ],
+  [
+   "pop",
+   55.47
+  ],
+  [
+   "pop",
+   64.51
+  ],
+  [
+   "tick",
+   73.34
+  ],
+  [
+   "pop",
+   81.12
+  ],
+  [
+   "tick",
+   81.12
+  ],
+  [
+   "whoosh",
+   99.64
+  ],
+  [
+   "pop",
+   99.64
+  ],
+  [
+   "pop",
+   99.77
+  ],
+  [
+   "whoosh",
+   111.96
+  ],
+  [
+   "tick",
+   112.27
+  ],
+  [
+   "pop",
+   119.57
+  ],
+  [
+   "chime",
+   121.37
+  ]
+ ],
+ "approved_overrides": {
+  "navy_ink": "2026-11-23 user approved exact H6 stripes background on 18 LAKH, WAHIN SE, MAT LIKHNA; remaining shots retain navy studio. Same M1 shots reused in V08_First_Round_Salary_Mistake."
+ }
+}
