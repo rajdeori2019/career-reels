@@ -4,6 +4,12 @@ Every rendered reel gets a row here, pushed to GitHub right after the render (SO
 
 | Date | Reel | Handle | Base + extra styles | Background | Status | Spec |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | V16_Three_Notice_Period_Options_YT | @iamprafz | Energy v3 + H1, H2, X4, M1, B8, K5, L4 | Navy studio + stripes pop-outs | Delivered | `specs/V16_Three_Notice_Period_Options_YT_spec.json` |
+| 2026-12-03 | V16_Three_Notice_Period_Options_IG | @iamprafz | Energy v3 + H1, H2, X4, M1, B8, K5, E2 | Navy studio + stripes pop-outs | Delivered | `specs/V16_Three_Notice_Period_Options_IG_spec.json` |
+| 2026-12-03 | V15_Line_That_Costs_Shortlist_YT | @iamprafz | Energy v3 + K2, K1, X2, B2, B5, B1 | Navy studio + stripes pop-outs | Delivered | `specs/V15_Line_That_Costs_Shortlist_YT_spec.json` |
+| 2026-12-03 | V15_Line_That_Costs_Shortlist_IG | @iamprafz | Energy v3 + K2, K1, X2, B2, B5, B1, E2 | Navy studio + stripes pop-outs | Delivered | `specs/V15_Line_That_Costs_Shortlist_IG_spec.json` |
+| 2026-12-03 | V14_90_Day_Notice_Objection | @iamprafz | Energy v3 + H3, B7, K6, X3, B8, P1, K8 | Navy studio + stripes pop-outs | Delivered | `specs/V14_90_Day_Notice_Objection_spec.json` |
+| 2026-12-03 | V13_Two_Candidates_Different_Offers | @iamprafz | Energy v3 + P3, H4, X2, K7, P5, E2 | Navy studio + stripes pop-outs | Delivered | `specs/V13_Two_Candidates_Different_Offers_spec.json` |
 | 2026-12-03 | V12_Senior_Candidate_Negotiation_YT | @iamprafz | Energy v3 + H1, H2, X4, M1, K5, L4 | Navy studio + stripes pop-outs | Delivered | `specs/V12_Senior_Candidate_Negotiation_YT_spec.json` |
 | 2026-12-03 | V12_Senior_Candidate_Negotiation_IG | @iamprafz | Energy v3 + H1, H2, X4, M1, K5, K8 | Navy studio + stripes pop-outs | Delivered | `specs/V12_Senior_Candidate_Negotiation_IG_spec.json` |
 | 2026-11-30 | V10_Shortlisted_But_Lost_Money | @iamprafz | Energy v3 + B7, X3, K7, B5, K6, E2 | Navy studio + ink/stripes pop-outs | Delivered | `specs/V10_Shortlisted_But_Lost_Money_spec.json` |

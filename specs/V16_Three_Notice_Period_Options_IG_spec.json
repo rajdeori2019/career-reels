@@ -1,0 +1,594 @@
+{
+ "speed": 1.2,
+ "look": {
+  "brightness": 0.045,
+  "contrast": 1.12,
+  "saturation": 1.15,
+  "vibrance": 0.2,
+  "gamma": 1.05,
+  "warm": 0.03,
+  "vignette": 0.2
+ },
+ "caption_style": {
+  "style": "minimal",
+  "y": 1480,
+  "size": 52,
+  "max_words": 5
+ },
+ "lufs": -14,
+ "sfx_db": -22,
+ "bg_replace": {
+  "mode": "image",
+  "image": "tools/templates/bgA.png",
+  "clip": [
+   0.4,
+   0.85
+  ],
+  "feather": 2,
+  "band": 71,
+  "spill_ratio": 1.5
+ },
+ "zoom_levels": [
+  [
+   1.08,
+   1.1
+  ],
+  [
+   1.1,
+   1.12
+  ]
+ ],
+ "time_base": "source",
+ "reel": "V16_Three_Notice_Period_Options_IG",
+ "source": "Raw Videos/2026-W48 Salary + Notice/V16_source.mp4 (concat of normalised parts: H14 + M6 + CTA_C_IG + CTA_C_YT)",
+ "approvals": {
+  "gate1": "2026-12-03 18:56 IST user: \"approve\" (Gate 1 V12-V17 as proposed; H12 line captioned \"karwati\" by default; V16 3-step list; V17 = exact V06 design with CTA_B)",
+  "gate2": "2026-12-03 22:42 IST user, after the V13, V14, V15 and V16 storyboards were sent: \"continue creating other reels\""
+ },
+ "segments": [
+  [
+   1.8,
+   3.8
+  ],
+  [
+   12.89,
+   15.8
+  ],
+  [
+   38.777,
+   40.777
+  ],
+  [
+   46.157,
+   47.797
+  ],
+  [
+   57.867,
+   59.317
+  ],
+  [
+   60.857,
+   61.667
+  ],
+  [
+   68.737,
+   69.837
+  ],
+  [
+   71.977,
+   73.477
+  ],
+  [
+   80.407,
+   82.437
+  ],
+  [
+   98.007,
+   99.227
+  ],
+  [
+   112.097,
+   115.627
+  ],
+  [
+   125.157,
+   125.997
+  ],
+  [
+   130.197,
+   131.917
+  ],
+  [
+   136.807,
+   138.487
+  ],
+  [
+   156.547,
+   158.627
+  ],
+  [
+   163.077,
+   164.687
+  ],
+  [
+   178.497,
+   181.947
+  ],
+  [
+   194.367,
+   199.067
+  ]
+ ],
+ "captions": [
+  {
+   "from": 1.85,
+   "to": 3.75,
+   "text": "90 days ka notice period?"
+  },
+  {
+   "from": 12.94,
+   "to": 15.75,
+   "text": "Recruiter ko ye teen option bolo."
+  },
+  {
+   "from": 38.827,
+   "to": 40.727,
+   "text": "Recruiter phone pe poochta hai:"
+  },
+  {
+   "from": 46.207,
+   "to": 47.747,
+   "text": "Notice period kitna hai?"
+  },
+  {
+   "from": 57.917,
+   "to": 59.267,
+   "text": "Candidate bolta hai:"
+  },
+  {
+   "from": 60.907,
+   "to": 61.617,
+   "text": "90 days."
+  },
+  {
+   "from": 68.787,
+   "to": 69.787,
+   "text": "Kuch nahi ho sakta."
+  },
+  {
+   "from": 72.027,
+   "to": 73.427,
+   "text": "Company strict hai."
+  },
+  {
+   "from": 80.457,
+   "to": 82.387,
+   "text": "Apni galti pakdi?"
+  },
+  {
+   "from": 98.057,
+   "to": 99.177,
+   "text": "Kuch nahi ho sakta."
+  },
+  {
+   "from": 112.147,
+   "to": 113.817,
+   "text": "Sunte hi recruiter"
+  },
+  {
+   "from": 113.917,
+   "to": 115.577,
+   "text": "next profile open kar leta hai."
+  },
+  {
+   "from": 125.207,
+   "to": 125.947,
+   "text": "Take 2."
+  },
+  {
+   "from": 130.247,
+   "to": 131.867,
+   "text": "Candidate reply:"
+  },
+  {
+   "from": 136.857,
+   "to": 138.437,
+   "text": "90 days ka notice period hai."
+  },
+  {
+   "from": 156.597,
+   "to": 158.577,
+   "text": "Early release, buyout,"
+  },
+  {
+   "from": 163.127,
+   "to": 164.637,
+   "text": "agar policy allow kare."
+  },
+  {
+   "from": 178.547,
+   "to": 180.217,
+   "text": "Same 90 days notice period,"
+  },
+  {
+   "from": 180.317,
+   "to": 181.897,
+   "text": "but alag jawab."
+  },
+  {
+   "from": 194.417,
+   "to": 197.747,
+   "text": "Comment SCRIPT, aur main exact words DM karta hoon."
+  }
+ ],
+ "elements": [
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 1.8,
+   "to": 15.8,
+   "doodles": true
+  },
+  {
+   "type": "keyword",
+   "small": "recruiter ko ye",
+   "big": "3 OPTION BOLO",
+   "at": 13.4,
+   "dur": 1.82,
+   "size": 125,
+   "color": "yellow"
+  },
+  {
+   "type": "skit_label",
+   "text": "RECRUITER",
+   "from": 38.777,
+   "to": 47.797,
+   "x": 60,
+   "y": 1200
+  },
+  {
+   "type": "keyword",
+   "small": "recruiter phone pe",
+   "big": "POOCHTA HAI",
+   "at": 38.867,
+   "dur": 1.8,
+   "size": 120,
+   "color": "yellow"
+  },
+  {
+   "type": "typing_box",
+   "label": "Recruiter",
+   "text": "Notice period kitna hai?",
+   "from": 46.157,
+   "to": 47.797,
+   "y": 340,
+   "type_dur": 0.9
+  },
+  {
+   "type": "skit_label",
+   "text": "CANDIDATE",
+   "from": 57.867,
+   "to": 73.477,
+   "x": 60,
+   "y": 1200
+  },
+  {
+   "type": "keyword",
+   "small": "candidate:",
+   "big": "90 DAYS",
+   "at": 60.867,
+   "dur": 0.44,
+   "size": 170,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "",
+   "big": "KUCH NAHI HO SAKTA",
+   "at": 68.767,
+   "dur": 0.72,
+   "size": 100,
+   "color": "white"
+  },
+  {
+   "type": "keyword",
+   "small": "company",
+   "big": "STRICT HAI",
+   "at": 72.067,
+   "dur": 1.4,
+   "size": 150,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "apni",
+   "big": "GALTI PAKDI?",
+   "at": 81.317,
+   "dur": 0.73,
+   "size": 125,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "",
+   "big": "KUCH NAHI HO SAKTA",
+   "at": 98.067,
+   "dur": 1.1,
+   "size": 100,
+   "color": "white"
+  },
+  {
+   "type": "keyword",
+   "small": "recruiter",
+   "big": "NEXT PROFILE",
+   "at": 113.067,
+   "dur": 2.5,
+   "size": 125,
+   "color": "yellow"
+  },
+  {
+   "type": "header",
+   "items": [
+    {
+     "num": "TAKE 2",
+     "text": "3 options",
+     "from": 125.157,
+     "to": 138.487
+    }
+   ],
+   "y": 150
+  },
+  {
+   "type": "skit_label",
+   "text": "CANDIDATE",
+   "from": 130.197,
+   "to": 138.487,
+   "x": 60,
+   "y": 1200
+  },
+  {
+   "type": "keyword",
+   "small": "candidate",
+   "big": "REPLY",
+   "at": 130.367,
+   "dur": 1.4,
+   "size": 160,
+   "color": "yellow"
+  },
+  {
+   "type": "typing_box",
+   "label": "Candidate",
+   "text": "90 days ka notice period hai. Early release, buyout, agar policy allow kare.",
+   "from": 136.807,
+   "to": 164.687,
+   "y": 390,
+   "type_dur": 2.2
+  },
+  {
+   "type": "steps",
+   "steps": [
+    {
+     "text": "Release",
+     "at": 156.597
+    },
+    {
+     "text": "Buyout",
+     "at": 157.767
+    },
+    {
+     "text": "Policy?",
+     "at": 163.127
+    }
+   ],
+   "from": 156.547,
+   "to": 164.687,
+   "y": 140
+  },
+  {
+   "type": "keyword",
+   "small": "same 90 days",
+   "big": "ALAG JAWAB",
+   "at": 180.267,
+   "dur": 1.6,
+   "size": 140,
+   "color": "yellow"
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 194.367,
+   "to": 199.067,
+   "doodles": true
+  },
+  {
+   "type": "comment_keyword",
+   "keyword": "SCRIPT",
+   "from": 194.5,
+   "y": 300
+  }
+ ],
+ "stickers": [
+  {
+   "kind": "check",
+   "from": 178.497,
+   "to": 181.947,
+   "x": 1000,
+   "y": 1150
+  }
+ ],
+ "effects": [
+  {
+   "type": "glitch",
+   "at": 80.407,
+   "dur": 0.4
+  }
+ ],
+ "bigwords": [
+  {
+   "text": "GALTI",
+   "at": 80.467,
+   "dur": 0.8,
+   "behind": true,
+   "size": 170,
+   "y": 390
+  }
+ ],
+ "shakes": [],
+ "broll": [],
+ "save": {
+  "at": 197.747,
+  "text": "Save & Share",
+  "share_icon": true,
+  "handle": "@iamprafz"
+ },
+ "style_codes": [
+  "H6",
+  "C5",
+  "L1",
+  "P6",
+  "B6",
+  "B9",
+  "B10",
+  "B11",
+  "E1",
+  "M3",
+  "S1",
+  "S2",
+  "G1",
+  "A1",
+  "H1",
+  "H2",
+  "X4",
+  "M1",
+  "B8",
+  "K5",
+  "E2"
+ ],
+ "punches": [
+  114.067
+ ],
+ "hook": {
+  "text": "90 days\nnotice period?",
+  "from": 1.85,
+  "to": 3.8,
+  "y": 250,
+  "size": 66
+ },
+ "approved_overrides": {
+  "navy_ink": "stripes pop-outs on navy, as approved on V02 (25 Nov), V04 (26 Nov) and V06 (28 Nov)"
+ },
+ "sfx": [
+  [
+   "whoosh",
+   1.8
+  ],
+  [
+   "pop",
+   1.85
+  ],
+  [
+   "pop",
+   13.4
+  ],
+  [
+   "tick",
+   38.777
+  ],
+  [
+   "pop",
+   38.867
+  ],
+  [
+   "tick",
+   46.157
+  ],
+  [
+   "tick",
+   57.867
+  ],
+  [
+   "pop",
+   60.867
+  ],
+  [
+   "pop",
+   68.767
+  ],
+  [
+   "pop",
+   72.067
+  ],
+  [
+   "whoosh",
+   80.407
+  ],
+  [
+   "pop",
+   80.467
+  ],
+  [
+   "pop",
+   81.317
+  ],
+  [
+   "pop",
+   98.067
+  ],
+  [
+   "pop",
+   113.067
+  ],
+  [
+   "tick",
+   125.157
+  ],
+  [
+   "tick",
+   130.197
+  ],
+  [
+   "pop",
+   130.367
+  ],
+  [
+   "tick",
+   136.807
+  ],
+  [
+   "pop",
+   156.547
+  ],
+  [
+   "tick",
+   156.597
+  ],
+  [
+   "tick",
+   157.767
+  ],
+  [
+   "tick",
+   163.127
+  ],
+  [
+   "pop",
+   178.497
+  ],
+  [
+   "pop",
+   180.267
+  ],
+  [
+   "whoosh",
+   194.367
+  ],
+  [
+   "pop",
+   194.5
+  ],
+  [
+   "chime",
+   197.747
+  ]
+ ]
+}

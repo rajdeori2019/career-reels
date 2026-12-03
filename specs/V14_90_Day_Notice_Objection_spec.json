@@ -1,0 +1,605 @@
+{
+ "speed": 1.2,
+ "look": {
+  "brightness": 0.045,
+  "contrast": 1.12,
+  "saturation": 1.15,
+  "vibrance": 0.2,
+  "gamma": 1.05,
+  "warm": 0.03,
+  "vignette": 0.2
+ },
+ "caption_style": {
+  "style": "minimal",
+  "y": 1480,
+  "size": 52,
+  "max_words": 5
+ },
+ "lufs": -14,
+ "sfx_db": -22,
+ "bg_replace": {
+  "mode": "image",
+  "image": "tools/templates/bgA.png",
+  "clip": [
+   0.4,
+   0.85
+  ],
+  "feather": 2,
+  "band": 71,
+  "spill_ratio": 1.5
+ },
+ "zoom_levels": [
+  [
+   1.08,
+   1.1
+  ],
+  [
+   1.1,
+   1.12
+  ]
+ ],
+ "time_base": "source",
+ "reel": "V14_90_Day_Notice_Objection",
+ "source": "Raw Videos/2026-W48 Salary + Notice/V14_source.mp4 (concat of normalised parts: H12 + M5 + CTA_B)",
+ "approvals": {
+  "gate1": "2026-12-03 18:56 IST user: \"approve\" (Gate 1 V12-V17 as proposed; H12 line captioned \"karwati\" by default; V16 3-step list; V17 = exact V06 design with CTA_B)",
+  "gate2": "2026-12-03 22:42 IST user, after the V13, V14, V15 and V16 storyboards were sent: \"continue creating other reels\""
+ },
+ "segments": [
+  [
+   6.64,
+   9.97
+  ],
+  [
+   13.6,
+   16.31
+  ],
+  [
+   24.383,
+   27.033
+  ],
+  [
+   32.783,
+   34.333
+  ],
+  [
+   36.083,
+   38.433
+  ],
+  [
+   48.132,
+   49.783
+  ],
+  [
+   83.442,
+   86.783
+  ],
+  [
+   98.542,
+   101.832
+  ],
+  [
+   102.983,
+   104.233
+  ],
+  [
+   123.342,
+   125.263
+  ],
+  [
+   129.642,
+   131.462
+  ],
+  [
+   143.182,
+   145.582
+  ],
+  [
+   157.923,
+   159.883
+  ],
+  [
+   161.323,
+   163.603
+  ],
+  [
+   168.443,
+   169.083
+  ],
+  [
+   175.743,
+   176.883
+  ],
+  [
+   178.002,
+   179.502
+  ],
+  [
+   180.803,
+   182.002
+  ],
+  [
+   188.002,
+   189.583
+  ],
+  [
+   209.443,
+   214.183
+  ]
+ ],
+ "captions": [
+  {
+   "from": 6.69,
+   "to": 9.92,
+   "text": "90 days ka notice period reject nahi karwata."
+  },
+  {
+   "from": 13.65,
+   "to": 16.26,
+   "text": "Bas ye ek line karwati hai."
+  },
+  {
+   "from": 24.383,
+   "to": 27.033,
+   "text": "Interview ke baad, manager ka message:"
+  },
+  {
+   "from": 32.783,
+   "to": 38.433,
+   "text": "\"Candidate strong hai, but 90 days ka notice period."
+  },
+  {
+   "from": 48.132,
+   "to": 49.783,
+   "text": "Next candidate dekho.\""
+  },
+  {
+   "from": 83.442,
+   "to": 86.783,
+   "text": "90 days wale candidates yahin kat jaate hain."
+  },
+  {
+   "from": 98.542,
+   "to": 101.832,
+   "text": "Lekin ek line ne ye poori chat badal di."
+  },
+  {
+   "from": 102.983,
+   "to": 103.632,
+   "text": "Kaunsi?"
+  },
+  {
+   "from": 123.342,
+   "to": 125.263,
+   "text": "\"Notice period 90 days hai."
+  },
+  {
+   "from": 129.642,
+   "to": 131.462,
+   "text": "Early release maangunga."
+  },
+  {
+   "from": 143.182,
+   "to": 145.582,
+   "text": "Policy allow karta hai to buyout bhi.\""
+  },
+  {
+   "from": 157.923,
+   "to": 159.883,
+   "text": "Uske baad manager ka reply:"
+  },
+  {
+   "from": 161.323,
+   "to": 163.603,
+   "text": "\"Okay, final round schedule karo.\""
+  },
+  {
+   "from": 168.493,
+   "to": 169.033,
+   "text": "Dekha?"
+  },
+  {
+   "from": 175.793,
+   "to": 176.833,
+   "text": "Bas ek line ne"
+  },
+  {
+   "from": 178.053,
+   "to": 179.453,
+   "text": "poora game change kar di."
+  },
+  {
+   "from": 180.803,
+   "to": 182.002,
+   "text": "Wahi 90 days."
+  },
+  {
+   "from": 188.002,
+   "to": 189.583,
+   "text": "Bas ek alag line."
+  },
+  {
+   "from": 209.443,
+   "to": 212.883,
+   "text": "Us dost ko bhejo jiska kal HR round hai."
+  }
+ ],
+ "elements": [
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 6.64,
+   "to": 16.31,
+   "doodles": true
+  },
+  {
+   "type": "rising_headline",
+   "text": "90 DAYS =\nREJECT?",
+   "key": "REJECT?",
+   "from": 6.69,
+   "to": 9.97,
+   "y": 280,
+   "size": 110
+  },
+  {
+   "type": "keyword",
+   "small": "bas",
+   "big": "YE EK LINE",
+   "at": 14.0,
+   "dur": 1.88,
+   "size": 150,
+   "color": "yellow"
+  },
+  {
+   "type": "header",
+   "items": [
+    {
+     "num": "#1",
+     "text": "Manager ka message",
+     "from": 24.383,
+     "to": 49.783
+    }
+   ],
+   "y": 150
+  },
+  {
+   "type": "keyword",
+   "small": "interview ke baad",
+   "big": "MANAGER KA MESSAGE",
+   "at": 24.633,
+   "dur": 2.3,
+   "size": 96,
+   "color": "yellow"
+  },
+  {
+   "type": "phone_alert",
+   "app": "WhatsApp",
+   "title": "Manager",
+   "body": "Candidate strong hai, but 90 days notice...",
+   "from": 32.783,
+   "to": 38.433,
+   "y": 330
+  },
+  {
+   "type": "keyword",
+   "small": "",
+   "big": "NEXT CANDIDATE DEKHO",
+   "at": 48.183,
+   "dur": 1.55,
+   "size": 96,
+   "color": "white"
+  },
+  {
+   "type": "keyword",
+   "small": "90 days wale",
+   "big": "YAHIN KAT JAATE",
+   "at": 84.233,
+   "dur": 2.4,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "ek line ne",
+   "big": "CHAT BADAL DI",
+   "at": 99.933,
+   "dur": 1.37,
+   "size": 120,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "",
+   "big": "KAUNSI?",
+   "at": 103.033,
+   "dur": 0.9,
+   "size": 130,
+   "color": "white"
+  },
+  {
+   "type": "steps",
+   "steps": [
+    {
+     "text": "90 days",
+     "at": 123.383
+    },
+    {
+     "text": "Early release",
+     "at": 129.683
+    },
+    {
+     "text": "Buyout",
+     "at": 143.233
+    }
+   ],
+   "from": 123.333,
+   "to": 145.583,
+   "y": 140
+  },
+  {
+   "type": "typing_box",
+   "label": "Candidate",
+   "text": "Notice period 90 days hai. Early release maangunga. Policy allow karta hai to buyout bhi.",
+   "from": 123.342,
+   "to": 145.582,
+   "y": 390,
+   "type_dur": 2.4
+  },
+  {
+   "type": "keyword",
+   "small": "uske baad",
+   "big": "MANAGER KA REPLY",
+   "at": 158.033,
+   "dur": 1.8,
+   "size": 105,
+   "color": "yellow"
+  },
+  {
+   "type": "message_card",
+   "lines": [
+    "Manager:",
+    "Okay, final round schedule karo."
+   ],
+   "highlight": 1,
+   "from": 161.323,
+   "to": 163.603,
+   "y": 340
+  },
+  {
+   "type": "keyword",
+   "small": "",
+   "big": "DEKHA?",
+   "at": 168.483,
+   "dur": 0.4,
+   "size": 140,
+   "color": "white"
+  },
+  {
+   "type": "keyword",
+   "small": "bas ek line ne",
+   "big": "POORA GAME CHANGE",
+   "at": 175.933,
+   "dur": 2.0,
+   "size": 105,
+   "color": "yellow"
+  },
+  {
+   "type": "build_card",
+   "title": "Wahi 90 days",
+   "subtitle": "Bas ek alag line",
+   "icon": "90",
+   "chips": [
+    {
+     "text": "Early release",
+     "at": 180.933
+    },
+    {
+     "text": "Buyout",
+     "at": 188.133
+    }
+   ],
+   "badge": {
+    "text": "Pass",
+    "at": 188.733
+   },
+   "from": 180.803,
+   "to": 189.583,
+   "y": 300
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 209.443,
+   "to": 214.183,
+   "doodles": true
+  },
+  {
+   "type": "keyword",
+   "small": "us dost ko bhejo",
+   "big": "KAL HR ROUND",
+   "at": 211.0,
+   "dur": 1.32,
+   "size": 125,
+   "color": "yellow"
+  }
+ ],
+ "stickers": [
+  {
+   "kind": "cross",
+   "from": 83.533,
+   "to": 86.733,
+   "x": 990,
+   "y": 1250
+  },
+  {
+   "kind": "share",
+   "from": 210.3,
+   "to": 212.8,
+   "x": 990,
+   "y": 1250
+  }
+ ],
+ "effects": [
+  {
+   "type": "spotlight",
+   "from": 98.542,
+   "to": 101.832,
+   "x": 0.5,
+   "y": 0.36
+  }
+ ],
+ "bigwords": [
+  {
+   "text": "LEKIN",
+   "at": 98.583,
+   "dur": 0.8,
+   "behind": true,
+   "size": 190,
+   "y": 390
+  }
+ ],
+ "shakes": [],
+ "broll": [],
+ "save": {
+  "at": 212.883,
+  "text": "Save & Share",
+  "share_icon": true,
+  "handle": "@iamprafz"
+ },
+ "style_codes": [
+  "H6",
+  "C5",
+  "L1",
+  "P6",
+  "B6",
+  "B9",
+  "B10",
+  "B11",
+  "E1",
+  "M3",
+  "S1",
+  "S2",
+  "G1",
+  "A1",
+  "H3",
+  "B7",
+  "K6",
+  "X3",
+  "B8",
+  "P1",
+  "K8"
+ ],
+ "approved_overrides": {
+  "navy_ink": "stripes pop-outs on navy, as approved on V02 (25 Nov), V04 (26 Nov) and V06 (28 Nov)"
+ },
+ "sfx": [
+  [
+   "whoosh",
+   6.64
+  ],
+  [
+   "pop",
+   6.69
+  ],
+  [
+   "pop",
+   14.0
+  ],
+  [
+   "tick",
+   24.383
+  ],
+  [
+   "pop",
+   24.633
+  ],
+  [
+   "whoosh",
+   32.783
+  ],
+  [
+   "pop",
+   48.183
+  ],
+  [
+   "pop",
+   83.533
+  ],
+  [
+   "pop",
+   84.233
+  ],
+  [
+   "pop",
+   98.583
+  ],
+  [
+   "pop",
+   99.933
+  ],
+  [
+   "pop",
+   103.033
+  ],
+  [
+   "pop",
+   123.333
+  ],
+  [
+   "tick",
+   123.342
+  ],
+  [
+   "tick",
+   129.683
+  ],
+  [
+   "tick",
+   143.233
+  ],
+  [
+   "pop",
+   158.033
+  ],
+  [
+   "pop",
+   161.323
+  ],
+  [
+   "pop",
+   168.483
+  ],
+  [
+   "pop",
+   175.933
+  ],
+  [
+   "pop",
+   180.803
+  ],
+  [
+   "tick",
+   180.933
+  ],
+  [
+   "tick",
+   188.133
+  ],
+  [
+   "whoosh",
+   209.443
+  ],
+  [
+   "pop",
+   210.3
+  ],
+  [
+   "pop",
+   211.0
+  ],
+  [
+   "chime",
+   212.883
+  ]
+ ]
+}

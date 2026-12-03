@@ -1,0 +1,562 @@
+{
+ "speed": 1.2,
+ "look": {
+  "brightness": 0.045,
+  "contrast": 1.12,
+  "saturation": 1.15,
+  "vibrance": 0.2,
+  "gamma": 1.05,
+  "warm": 0.03,
+  "vignette": 0.2
+ },
+ "caption_style": {
+  "style": "minimal",
+  "y": 1480,
+  "size": 52,
+  "max_words": 5
+ },
+ "lufs": -14,
+ "sfx_db": -22,
+ "bg_replace": {
+  "mode": "image",
+  "image": "tools/templates/bgA.png",
+  "clip": [
+   0.4,
+   0.85
+  ],
+  "feather": 2,
+  "band": 71,
+  "spill_ratio": 1.5
+ },
+ "zoom_levels": [
+  [
+   1.08,
+   1.1
+  ],
+  [
+   1.1,
+   1.12
+  ]
+ ],
+ "time_base": "source",
+ "reel": "V13_Two_Candidates_Different_Offers",
+ "source": "Raw Videos/2026-W48 Salary + Notice/V13_source.mp4 (concat of normalised parts: H09 + M4 + CTA_A)",
+ "approvals": {
+  "gate1": "2026-12-03 18:56 IST user: \"approve\" (Gate 1 V12-V17 as proposed; H12 line captioned \"karwati\" by default; V16 3-step list; V17 = exact V06 design with CTA_B)",
+  "gate2": "2026-12-03 22:42 IST user, after the V13, V14, V15 and V16 storyboards were sent: \"continue creating other reels\""
+ },
+ "segments": [
+  [
+   15.34,
+   17.89
+  ],
+  [
+   23.72,
+   26.18
+  ],
+  [
+   36.333,
+   37.253
+  ],
+  [
+   37.513,
+   38.353
+  ],
+  [
+   53.413,
+   54.553
+  ],
+  [
+   54.873,
+   55.993
+  ],
+  [
+   62.513,
+   63.923
+  ],
+  [
+   64.373,
+   65.313
+  ],
+  [
+   65.653,
+   68.073
+  ],
+  [
+   68.413,
+   69.093
+  ],
+  [
+   75.803,
+   77.193
+  ],
+  [
+   81.083,
+   82.643
+  ],
+  [
+   85.853,
+   87.973
+  ],
+  [
+   94.273,
+   97.153
+  ],
+  [
+   99.433,
+   100.723
+  ],
+  [
+   111.593,
+   112.233
+  ],
+  [
+   112.483,
+   113.123
+  ],
+  [
+   122.813,
+   125.973
+  ],
+  [
+   130.943,
+   133.403
+  ],
+  [
+   140.463,
+   141.443
+  ],
+  [
+   141.763,
+   142.163
+  ],
+  [
+   142.493,
+   143.913
+  ],
+  [
+   153.706,
+   156.146
+  ],
+  [
+   160.286,
+   164.936
+  ]
+ ],
+ "captions": [
+  {
+   "from": 15.39,
+   "to": 17.84,
+   "text": "Dono ka current 15 LPA."
+  },
+  {
+   "from": 23.77,
+   "to": 26.13,
+   "text": "Aur bada offer sirf ek ko mila."
+  },
+  {
+   "from": 36.413,
+   "to": 38.273,
+   "text": "Same sawaal, do candidate."
+  },
+  {
+   "from": 53.493,
+   "to": 54.473,
+   "text": "HR poochta hai,"
+  },
+  {
+   "from": 54.953,
+   "to": 55.913,
+   "text": "expected salary?"
+  },
+  {
+   "from": 62.593,
+   "to": 63.853,
+   "text": "Candidate A bolta hai,"
+  },
+  {
+   "from": 64.453,
+   "to": 65.253,
+   "text": "30% hike."
+  },
+  {
+   "from": 65.733,
+   "to": 69.013,
+   "text": "Matlab 19.5 LPA tak."
+  },
+  {
+   "from": 75.883,
+   "to": 77.113,
+   "text": "Candidate B bolta hai,"
+  },
+  {
+   "from": 81.163,
+   "to": 82.553,
+   "text": "approved range kya hai?"
+  },
+  {
+   "from": 85.933,
+   "to": 87.893,
+   "text": "Usi hisaab se number doonga."
+  },
+  {
+   "from": 94.353,
+   "to": 97.073,
+   "text": "Kya lagta hai, bada offer kisko mila?"
+  },
+  {
+   "from": 99.513,
+   "to": 100.653,
+   "text": "A ya B?"
+  },
+  {
+   "from": 111.673,
+   "to": 113.053,
+   "text": "B ko. Aksar."
+  },
+  {
+   "from": 122.893,
+   "to": 125.893,
+   "text": "A ne apni purani salary se number banaya."
+  },
+  {
+   "from": 131.023,
+   "to": 133.323,
+   "text": "B ne naya role ke budget se."
+  },
+  {
+   "from": 140.543,
+   "to": 141.363,
+   "text": "To aap batao,"
+  },
+  {
+   "from": 141.843,
+   "to": 143.833,
+   "text": "aap A ho ki B?"
+  },
+  {
+   "from": 153.786,
+   "to": 156.066,
+   "text": "Apna expected CTC comment karo,"
+  },
+  {
+   "from": 160.366,
+   "to": 163.586,
+   "text": "aur main bataunga sahi hai ya reject."
+  }
+ ],
+ "elements": [
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 15.34,
+   "to": 26.18,
+   "doodles": true
+  },
+  {
+   "type": "number",
+   "value": 15,
+   "suffix": " LPA",
+   "roll": 0.8,
+   "from": 15.6,
+   "to": 17.89,
+   "y": 260,
+   "size": 150
+  },
+  {
+   "type": "keyword",
+   "small": "aur bada offer",
+   "big": "SIRF EK KO",
+   "at": 24.5,
+   "dur": 1.42,
+   "size": 150,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "same sawaal",
+   "big": "DO CANDIDATE",
+   "at": 36.653,
+   "dur": 1.6,
+   "size": 130,
+   "color": "yellow"
+  },
+  {
+   "type": "typing_box",
+   "label": "HR",
+   "text": "Expected salary?",
+   "from": 53.493,
+   "to": 55.993,
+   "y": 300,
+   "type_dur": 0.9
+  },
+  {
+   "type": "keyword",
+   "small": "candidate A",
+   "big": "30% HIKE",
+   "at": 64.503,
+   "dur": 0.85,
+   "size": 150,
+   "color": "yellow"
+  },
+  {
+   "type": "number_slam",
+   "value": 19.5,
+   "start": 15,
+   "decimals": 1,
+   "suffix": " LPA",
+   "roll": 1.0,
+   "from": 65.733,
+   "to": 69.093,
+   "y": 260,
+   "size": 150
+  },
+  {
+   "type": "keyword",
+   "small": "candidate",
+   "big": "B",
+   "at": 75.953,
+   "dur": 1.2,
+   "size": 170,
+   "color": "yellow"
+  },
+  {
+   "type": "typing_box",
+   "label": "Candidate B",
+   "text": "Approved range kya hai?",
+   "from": 81.083,
+   "to": 82.643,
+   "y": 300,
+   "type_dur": 1.0
+  },
+  {
+   "type": "keyword",
+   "small": "usi hisaab se",
+   "big": "NUMBER DOONGA",
+   "at": 86.553,
+   "dur": 1.4,
+   "size": 115,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "kisko mila",
+   "big": "BADA OFFER?",
+   "at": 95.553,
+   "dur": 1.15,
+   "size": 130,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "aap batao",
+   "big": "A YA B?",
+   "at": 99.513,
+   "dur": 1.2,
+   "size": 160,
+   "color": "yellow"
+  },
+  {
+   "type": "stamp",
+   "text": "B KO",
+   "from": 111.653,
+   "to": 113.123,
+   "y": 300
+  },
+  {
+   "type": "myth",
+   "myth": "Purani salary + 30%",
+   "truth": "Role ka budget",
+   "from": 122.813,
+   "to": 133.403,
+   "strike_at": 124.853,
+   "truth_at": 131.053,
+   "y": 280
+  },
+  {
+   "type": "keyword",
+   "small": "A ne",
+   "big": "PURANI SALARY",
+   "at": 123.553,
+   "dur": 1.9,
+   "size": 115,
+   "color": "white"
+  },
+  {
+   "type": "keyword",
+   "small": "B ne",
+   "big": "ROLE KA BUDGET",
+   "at": 131.653,
+   "dur": 1.6,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "aap",
+   "big": "A YA B?",
+   "at": 142.553,
+   "dur": 1.3,
+   "size": 160,
+   "color": "yellow"
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 153.706,
+   "to": 164.936,
+   "doodles": true
+  },
+  {
+   "type": "comment_keyword",
+   "keyword": "CTC",
+   "from": 154.086,
+   "y": 300
+  },
+  {
+   "type": "keyword",
+   "small": "main bataunga",
+   "big": "SAHI YA REJECT?",
+   "at": 161.386,
+   "dur": 1.58,
+   "size": 105,
+   "color": "yellow"
+  }
+ ],
+ "stickers": [
+  {
+   "kind": "briefcase",
+   "from": 23.8,
+   "to": 26.1,
+   "x": 975,
+   "y": 1250
+  }
+ ],
+ "effects": [],
+ "bigwords": [],
+ "shakes": [
+  66.753
+ ],
+ "broll": [],
+ "save": {
+  "at": 163.586,
+  "text": "Save & Share",
+  "share_icon": true,
+  "handle": "@iamprafz"
+ },
+ "style_codes": [
+  "H6",
+  "C5",
+  "L1",
+  "P6",
+  "B6",
+  "B9",
+  "B10",
+  "B11",
+  "E1",
+  "M3",
+  "S1",
+  "S2",
+  "G1",
+  "A1",
+  "P3",
+  "H4",
+  "X2",
+  "K7",
+  "P5",
+  "E2"
+ ],
+ "approved_overrides": {
+  "navy_ink": "stripes pop-outs on navy, as approved on V02 (25 Nov), V04 (26 Nov) and V06 (28 Nov)"
+ },
+ "sfx": [
+  [
+   "whoosh",
+   15.34
+  ],
+  [
+   "pop",
+   15.6
+  ],
+  [
+   "pop",
+   23.8
+  ],
+  [
+   "pop",
+   24.5
+  ],
+  [
+   "pop",
+   36.653
+  ],
+  [
+   "tick",
+   53.493
+  ],
+  [
+   "pop",
+   64.503
+  ],
+  [
+   "pop",
+   65.733
+  ],
+  [
+   "pop",
+   75.953
+  ],
+  [
+   "tick",
+   81.083
+  ],
+  [
+   "pop",
+   86.553
+  ],
+  [
+   "pop",
+   95.553
+  ],
+  [
+   "pop",
+   99.513
+  ],
+  [
+   "pop",
+   111.653
+  ],
+  [
+   "pop",
+   122.813
+  ],
+  [
+   "pop",
+   123.553
+  ],
+  [
+   "pop",
+   131.653
+  ],
+  [
+   "pop",
+   142.553
+  ],
+  [
+   "whoosh",
+   153.706
+  ],
+  [
+   "pop",
+   154.086
+  ],
+  [
+   "pop",
+   161.386
+  ],
+  [
+   "chime",
+   163.586
+  ]
+ ]
+}
