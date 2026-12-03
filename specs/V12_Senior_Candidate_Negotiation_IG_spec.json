@@ -1,0 +1,465 @@
+{
+ "speed": 1.2,
+ "look": {
+  "brightness": 0.045,
+  "contrast": 1.12,
+  "saturation": 1.15,
+  "vibrance": 0.2,
+  "gamma": 1.05,
+  "warm": 0.03,
+  "vignette": 0.2
+ },
+ "caption_style": {
+  "style": "minimal",
+  "y": 1480,
+  "size": 52,
+  "max_words": 5
+ },
+ "lufs": -14,
+ "sfx_db": -22,
+ "bg_replace": {
+  "mode": "image",
+  "image": "tools/templates/bgA.png",
+  "clip": [
+   0.4,
+   0.85
+  ],
+  "feather": 2,
+  "band": 71,
+  "spill_ratio": 1.5
+ },
+ "zoom_levels": [
+  [
+   1.08,
+   1.1
+  ],
+  [
+   1.1,
+   1.12
+  ]
+ ],
+ "time_base": "source",
+ "reel": "V12_Senior_Candidate_Negotiation_IG",
+ "source": "Raw Videos/2026-W48 Salary + Notice/V12_source.mp4 (concat of normalised parts: H05 + M3a + CTA_B + CTA_C_YT)",
+ "approvals": {
+  "gate1": "2026-12-03 18:56 IST user: \"approve\" (Gate 1 V12-V17 as proposed; H12 line captioned \"karwati\" by default; V16 3-step list; V17 = exact V06 design with CTA_B)",
+  "gate2": "2026-12-03 19:46 IST user, after V12 IG + YT storyboards were sent: \"can we atleast get the 1 video quickly along with the thumbnail, caption, yt titles etc\""
+ },
+ "segments": [
+  [
+   7.56,
+   10.13
+  ],
+  [
+   15.681,
+   16.821
+  ],
+  [
+   17.061,
+   19.491
+  ],
+  [
+   25.391,
+   27.101
+  ],
+  [
+   27.361,
+   27.941
+  ],
+  [
+   34.281,
+   35.121
+  ],
+  [
+   60.481,
+   61.341
+  ],
+  [
+   61.521,
+   63.261
+  ],
+  [
+   72.751,
+   75.661
+  ],
+  [
+   97.251,
+   97.761
+  ],
+  [
+   98.351,
+   100.301
+  ],
+  [
+   109.381,
+   111.671
+  ],
+  [
+   116.531,
+   117.621
+  ],
+  [
+   117.861,
+   119.361
+  ],
+  [
+   127.191,
+   129.661
+  ],
+  [
+   165.41,
+   170.15
+  ]
+ ],
+ "captions": [
+  {
+   "from": 7.61,
+   "to": 10.08,
+   "text": "Round one mein salary mat batao."
+  },
+  {
+   "from": 15.731,
+   "to": 16.771,
+   "text": "HR bolta hai,"
+  },
+  {
+   "from": 17.111,
+   "to": 19.441,
+   "text": "aapka expected CTC kya hai?"
+  },
+  {
+   "from": 25.441,
+   "to": 27.891,
+   "text": "Iska asli matlab kya hai?"
+  },
+  {
+   "from": 34.331,
+   "to": 35.071,
+   "text": "Guess karo!"
+  },
+  {
+   "from": 60.531,
+   "to": 61.291,
+   "text": "Asli matlab:"
+  },
+  {
+   "from": 61.571,
+   "to": 63.211,
+   "text": "aap pehle number bolo,"
+  },
+  {
+   "from": 72.801,
+   "to": 75.611,
+   "text": "taaki budget usi ke paas rahe."
+  },
+  {
+   "from": 97.301,
+   "to": 100.251,
+   "text": "Aur aapko ye reply karna chahiye:"
+  },
+  {
+   "from": 109.431,
+   "to": 111.621,
+   "text": "Approved range share kar dijiye,"
+  },
+  {
+   "from": 116.581,
+   "to": 119.311,
+   "text": "main bata dunga fit hai ya nahi."
+  },
+  {
+   "from": 127.241,
+   "to": 129.611,
+   "text": "HR ki bhasha samjhe?"
+  },
+  {
+   "from": 165.41,
+   "to": 168.85,
+   "text": "Us dost ko bhejo jiska kal HR round hai."
+  }
+ ],
+ "elements": [
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 7.56,
+   "to": 10.13,
+   "doodles": true
+  },
+  {
+   "type": "keyword",
+   "small": "round one mein salary",
+   "big": "MAT BATAO",
+   "at": 8.95,
+   "dur": 1.2,
+   "size": 150,
+   "color": "yellow"
+  },
+  {
+   "type": "skit_label",
+   "text": "HR",
+   "from": 15.681,
+   "to": 19.491,
+   "x": 60,
+   "y": 1200
+  },
+  {
+   "type": "typing_box",
+   "label": "HR",
+   "text": "Aapka expected CTC kya hai?",
+   "from": 17.061,
+   "to": 19.491,
+   "y": 340,
+   "type_dur": 1.0
+  },
+  {
+   "type": "keyword",
+   "small": "iska asli",
+   "big": "MATLAB KYA HAI?",
+   "at": 25.667,
+   "dur": 1.47,
+   "size": 105,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "",
+   "big": "GUESS KARO!",
+   "at": 34.327,
+   "dur": 0.57,
+   "size": 130,
+   "color": "white"
+  },
+  {
+   "type": "keyword",
+   "small": "asli matlab",
+   "big": "PEHLE AAP NUMBER BOLO",
+   "at": 60.667,
+   "dur": 1.86,
+   "size": 88,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "taaki",
+   "big": "BUDGET USI KE PAAS",
+   "at": 72.867,
+   "dur": 2.52,
+   "size": 95,
+   "color": "yellow"
+  },
+  {
+   "type": "header",
+   "items": [
+    {
+     "num": "REPLY",
+     "text": "Sahi jawab",
+     "from": 97.251,
+     "to": 119.361
+    }
+   ],
+   "y": 150
+  },
+  {
+   "type": "keyword",
+   "small": "aur aapko ye",
+   "big": "REPLY KARNA HAI",
+   "at": 98.367,
+   "dur": 1.85,
+   "size": 115,
+   "color": "yellow"
+  },
+  {
+   "type": "typing_box",
+   "label": "Aap",
+   "text": "Approved range share kar dijiye, main bata dunga fit hai ya nahi.",
+   "from": 109.381,
+   "to": 119.361,
+   "y": 340,
+   "type_dur": 2.0
+  },
+  {
+   "type": "keyword",
+   "small": "main bata dunga",
+   "big": "FIT HAI YA NAHI?",
+   "at": 116.867,
+   "dur": 1.77,
+   "size": 105,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "samjhe?",
+   "big": "HR KI BHASHA",
+   "at": 127.367,
+   "dur": 2.2,
+   "size": 125,
+   "color": "yellow"
+  },
+  {
+   "type": "pop_bg",
+   "pattern": "stripes",
+   "from": 165.41,
+   "to": 170.15,
+   "doodles": true
+  },
+  {
+   "type": "keyword",
+   "small": "us dost ko bhejo",
+   "big": "KAL HR ROUND",
+   "at": 166.967,
+   "dur": 1.32,
+   "size": 125,
+   "color": "yellow"
+  }
+ ],
+ "stickers": [
+  {
+   "kind": "check",
+   "from": 109.467,
+   "to": 111.667,
+   "x": 150,
+   "y": 1150
+  },
+  {
+   "kind": "share",
+   "from": 166.267,
+   "to": 168.767,
+   "x": 975,
+   "y": 1250
+  }
+ ],
+ "effects": [
+  {
+   "type": "glitch",
+   "at": 60.481,
+   "dur": 0.4
+  }
+ ],
+ "bigwords": [],
+ "shakes": [],
+ "broll": [],
+ "save": {
+  "at": 168.85,
+  "text": "Save & Share",
+  "share_icon": true,
+  "handle": "@iamprafz"
+ },
+ "style_codes": [
+  "H6",
+  "C5",
+  "L1",
+  "P6",
+  "B6",
+  "B9",
+  "B10",
+  "B11",
+  "E1",
+  "M3",
+  "S1",
+  "S2",
+  "G1",
+  "A1",
+  "H1",
+  "H2",
+  "X4",
+  "M1",
+  "K5",
+  "K8"
+ ],
+ "punches": [
+  73.867
+ ],
+ "hook": {
+  "text": "Round 1 mein\nsalary?",
+  "from": 7.61,
+  "to": 8.9,
+  "y": 250,
+  "size": 66
+ },
+ "approved_overrides": {
+  "navy_ink": "stripes pop-outs on navy, as approved on V02 (25 Nov), V04 (26 Nov) and V06 (28 Nov)"
+ },
+ "sfx": [
+  [
+   "whoosh",
+   7.56
+  ],
+  [
+   "pop",
+   7.61
+  ],
+  [
+   "pop",
+   8.95
+  ],
+  [
+   "tick",
+   15.681
+  ],
+  [
+   "tick",
+   17.061
+  ],
+  [
+   "pop",
+   25.667
+  ],
+  [
+   "pop",
+   34.327
+  ],
+  [
+   "whoosh",
+   60.481
+  ],
+  [
+   "pop",
+   60.667
+  ],
+  [
+   "pop",
+   72.867
+  ],
+  [
+   "tick",
+   97.251
+  ],
+  [
+   "pop",
+   98.367
+  ],
+  [
+   "tick",
+   109.381
+  ],
+  [
+   "pop",
+   109.467
+  ],
+  [
+   "pop",
+   116.867
+  ],
+  [
+   "pop",
+   127.367
+  ],
+  [
+   "whoosh",
+   165.41
+  ],
+  [
+   "pop",
+   166.267
+  ],
+  [
+   "pop",
+   166.967
+  ],
+  [
+   "chime",
+   168.85
+  ]
+ ]
+}
