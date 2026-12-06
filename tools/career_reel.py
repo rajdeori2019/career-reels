@@ -16,6 +16,24 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+
+def rank_filter(im, k, op="min"):
+    """Exact, fast stand-in for PIL ImageFilter.MinFilter(k) / MaxFilter(k) on an 'L' image (square window,
+    edge pixels repeated like PIL). Two 1-D passes instead of k*k per pixel: ~30x faster at k=17.
+    6 Dec 2026: PIL's rank filter was 65% of the navy-studio render time."""
+    a = np.asarray(im, np.uint8)
+    r = k // 2
+    f = np.minimum if op == "min" else np.maximum
+    p = np.pad(a, r, mode="edge")
+    h, w = a.shape
+    rows = p[:, 0:w].copy()
+    for j in range(1, k):
+        f(rows, p[:, j:j + w], out=rows)
+    out = rows[0:h].copy()
+    for i in range(1, k):
+        f(out, rows[i:i + h], out=out)
+    return Image.fromarray(out)
+
 W, H, FPS = 1080, 1920, 30
 YELLOW = (255, 200, 61, 255)
 INK = (17, 17, 17, 255)
@@ -449,14 +467,20 @@ def cmd_cut(spec_f, work):
           ", ".join(f"{sum(e - s for s, e in segs[:i]) / sp:.2f}" for i in range(n)) + ")")
 
 
+MATTE_STEP = max(1, min(3, int(os.environ.get("CR_MATTE_STEP", "3"))))   # 3 = every 3rd frame; 1 = every frame
+
+
 class Mattes:
-    def __init__(self, work): self.d = Path(work) / "matte"
+    def __init__(self, work): self.d = Path(work) / "matte"; self._c = {}
     def get(self, t):
         i = int(round(t * FPS))
+        if i in self._c: return self._c[i]               # compose asks up to 3 times per frame: load once
+        m = None
         for j in (i, i - 1, i + 1, i - 2, i + 2):      # tolerate a skipped frame instead of dropping the person
             p = self.d / f"{j:05d}.png"
-            if p.exists(): return Image.open(p).convert("L").resize((W, H), Image.BILINEAR)
-        return None
+            if p.exists(): m = Image.open(p).convert("L").resize((W, H), Image.BILINEAR); break
+        self._c = {i: m}
+        return m
 
 
 def behind_windows(spec):
@@ -659,7 +683,7 @@ def bg_replace(base, matte, cfg):
     if cfg.get("band"):                                    # spill removal on the edge band, computed at 1/4 res (MaxFilter is slow)
         q = mi.resize((W // 4, H // 4), Image.BILINEAR)
         k = max(3, (cfg["band"] // 4) | 1)
-        inner = np.asarray(q.filter(ImageFilter.MinFilter(k)), np.float32) / 255
+        inner = np.asarray(rank_filter(q, k, "min"), np.float32) / 255
         band = np.clip(np.asarray(q, np.float32) / 255 - inner, 0, 1)
         band = np.asarray(Image.fromarray((band * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] / 255
         r, g, b_ = rgb[..., 0], rgb[..., 1], rgb[..., 2]
@@ -897,7 +921,11 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
         a, b = max(a, t0), min(b, t1)
         if a >= b: continue
         for t, fr in frames(work, a, b):
-            p = d / f"{int(round(t * FPS)):05d}.png"
+            fi = int(round(t * FPS))
+            # 6 Dec 2026: one cut-out every MATTE_STEP frames (Mattes.get reuses the nearest within 2 frames);
+            # a talking head moves little in 1/10 s, and this step was the slowest part of a reel
+            if fi % MATTE_STEP and int(round(b * FPS)) - fi > 1: continue
+            p = d / f"{fi:05d}.png"
             if p.exists(): continue
             x = np.asarray(Image.fromarray(fr).resize((320, 320), Image.BILINEAR), np.float32) / 255.0
             x = ((x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).transpose(2, 0, 1)[None].astype(np.float32)

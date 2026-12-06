@@ -10,6 +10,24 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+
+def rank_filter(im, k, op="min"):
+    """Exact, fast stand-in for PIL ImageFilter.MinFilter(k) / MaxFilter(k) on an 'L' image (square window,
+    edge pixels repeated like PIL). Two 1-D passes instead of k*k per pixel: ~30x faster at k=17.
+    6 Dec 2026: PIL's rank filter was 65% of the navy-studio render time."""
+    a = np.asarray(im, np.uint8)
+    r = k // 2
+    f = np.minimum if op == "min" else np.maximum
+    p = np.pad(a, r, mode="edge")
+    h, w = a.shape
+    rows = p[:, 0:w].copy()
+    for j in range(1, k):
+        f(rows, p[:, j:j + w], out=rows)
+    out = rows[0:h].copy()
+    for i in range(1, k):
+        f(out, rows[i:i + h], out=out)
+    return Image.fromarray(out)
+
 H = {}            # helpers injected by career_reel.setup_styles2()
 
 
@@ -760,7 +778,7 @@ class PopBackground:      # background swap behind you (needs mattes) + white ou
         c.alpha_composite(bg)
     def outline_draw(self, c, mt, t):
         if not self.active(t) or not self.s.get("outline", True): return
-        big = mt.filter(ImageFilter.MaxFilter(17)); ring = Image.fromarray(np.clip(np.asarray(big, np.int16) - np.asarray(mt, np.int16), 0, 255).astype(np.uint8))
+        big = rank_filter(mt.convert("L"), 17, "max"); ring = Image.fromarray(np.clip(np.asarray(big, np.int16) - np.asarray(mt, np.int16), 0, 255).astype(np.uint8))
         white = Image.new("RGBA", (W, H_), (255, 255, 255, 255)); c.paste(white, (0, 0), ring)
         if self.s.get("doodles", True):
             d = ImageDraw.Draw(c); ph = (t - self.s["from"]) * 4
