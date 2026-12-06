@@ -91,17 +91,26 @@ def main():
     pops = sorted([e for e in els if e.get("type") == "pop_bg"], key=lambda e: e["from"])
     first_cap = min((c["from"] for c in caps), default=0)
     last_cap = max((c["to"] for c in caps), default=0)
-    rule("hook_pop", bool(pops) and pops[0]["from"] <= first_cap + 1.0,
+    # 6 Dec 2026: "layout": "webcam" = landscape webcam clip on a swapped background (stripes or navy, white outline),
+    # person low in the frame (face box ~y 900-1550), big words in the open space above the head.
+    cam = spec.get("layout") == "webcam"
+    bg_img = str((spec.get("bg_replace") or {}).get("image", "")).replace("\\", "/")
+    stripes_bg = cam and bg_img.endswith("bg_stripes.png")
+    rule("hook_pop", (bool(pops) and pops[0]["from"] <= first_cap + 1.0) or stripes_bg,
          "H6: pop_bg must cover the hook (first spoken line)", spec)
-    rule("cta_pop", len(pops) >= 2 and pops[-1]["to"] >= last_cap - 1.5,
+    rule("cta_pop", len(pops) >= 2 and pops[-1]["to"] >= last_cap - 1.5 or (cam and pops and pops[-1]["to"] >= last_cap - 1.5),
          "H6: pop_bg must cover the CTA (last spoken line)", spec)
-    if spec.get("bg_replace"):
+    if spec.get("bg_replace") and not cam:
         rule("navy_ink", all(p.get("pattern") == "ink" for p in pops),
              "navy studio (bg_replace) => every pop_bg pattern must be \"ink\" (stripes/paper/brand are for real room)", spec)
-        img = str(spec["bg_replace"].get("image", ""))
-        rule("navy_img", img.endswith("templates/bgA.png"), "bg_replace image must be tools/templates/bgA.png", spec)
+        rule("navy_img", bg_img.endswith("templates/bgA.png"), "bg_replace image must be tools/templates/bgA.png", spec)
         rule("navy_cfg", spec["bg_replace"].get("clip") == [0.4, 0.85] and spec["bg_replace"].get("band") == 71,
              "bg_replace must be the approved config {clip:[0.4,0.85], feather:2, band:71, spill_ratio:1.5}", spec)
+    if cam:
+        rule("cam_bg", bg_img.endswith("templates/bgA.png") or bg_img.endswith("bg_stripes.png"),
+             "webcam layout: background must be navy (templates/bgA.png) or the stripes (bg_stripes.png)", spec)
+        rule("cam_outline", bool((spec.get("bg_replace") or {}).get("outline")),
+             "webcam layout: bg_replace needs the white outline (dark hair on the background)", spec, warn=True)
     kws = [e for e in els if e.get("type") == "keyword"]
     rule("keywords", len(kws) >= max(3, len(caps) // 3),
          f"B9: a keyword slam on the key phrase of most lines (have {len(kws)} for {len(caps)} lines)", spec)
@@ -112,6 +121,10 @@ def main():
         y, t = k.get("y", 1330), k.get("at", k.get("from", 0))
         if in_split(t):
             continue                                   # split screen / B-roll: no face under it (TMAY 16 Nov, approved)
+        if cam:
+            rule("keyword_face", not (860 <= y <= 1560),
+                 f"keyword \"{k.get('big')}\" at y {y} lands on the FACE (webcam face box ~y 900-1550). Use y 700", spec)
+            continue
         rule("keyword_face", not (380 <= y <= 1250),
              f"keyword \"{k.get('big')}\" at y {y} lands on the FACE (face box ~y 450-1250). Use y 1330", spec)
         rule("keyword_y", abs(y - 1330) <= 40, f"keyword y should be 1330 (got {y} for {k.get('big')})", spec, warn=True)

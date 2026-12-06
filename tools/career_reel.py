@@ -702,9 +702,15 @@ def bg_replace(base, matte, cfg):
     a = np.asarray(mi, np.float32)[..., None] / 255
     out = rgb * a + bg * (1 - a)
     if cfg.get("outline"):                                  # white outline: separates dark hair from the background
+        # 6 Dec 2026: the ring starts exactly where the last visible hair pixel ends (no navy gap, no line
+        # cutting into the hair): grown from a hard mask of everything that shows, not from the soft matte
         k = int(cfg["outline"]) | 1
-        ring = (np.asarray(rank_filter(mi, k, "max"), np.float32) / 255)[..., None] - a
-        ring = np.clip(ring * 2.0, 0, 1)
+        soft = Image.fromarray((a[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5))
+        hard = soft.point(lambda v: 255 if v > 90 else 0)    # smooth contour where the person is clearly visible
+        grown = np.asarray(rank_filter(hard, k, "max"), np.float32) / 255
+        ring = np.clip(grown - np.asarray(hard, np.float32) / 255, 0, 1)   # covers the faint old-wall rim too
+        ring = np.asarray(Image.fromarray((ring * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0)),
+                          np.float32)[..., None] / 255
         out = out * (1 - ring) + 255 * ring
     return Image.fromarray(out.clip(0, 255).astype(np.uint8)).convert("RGBA")
 

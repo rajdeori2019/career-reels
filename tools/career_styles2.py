@@ -778,7 +778,11 @@ class PopBackground:      # background swap behind you (needs mattes) + white ou
         c.alpha_composite(bg)
     def outline_draw(self, c, mt, t):
         if not self.active(t) or not self.s.get("outline", True): return
-        big = rank_filter(mt.convert("L"), 17, "max"); ring = Image.fromarray(np.clip(np.asarray(big, np.int16) - np.asarray(mt, np.int16), 0, 255).astype(np.uint8))
+        # 6 Dec 2026: ring from a smoothed hard contour, so it sits exactly on the hair edge (no gap, no jaggies)
+        from PIL import ImageFilter as _IF
+        hard = mt.convert("L").filter(_IF.GaussianBlur(2.5)).point(lambda v: 255 if v > 90 else 0)
+        big = rank_filter(hard, 15, "max")
+        ring = Image.fromarray(np.clip(np.asarray(big, np.int16) - np.asarray(hard, np.int16), 0, 255).astype(np.uint8)).filter(_IF.GaussianBlur(1.0))
         white = Image.new("RGBA", (W, H_), (255, 255, 255, 255)); c.paste(white, (0, 0), ring)
         if self.s.get("doodles", True):
             d = ImageDraw.Draw(c); ph = (t - self.s["from"]) * 4
