@@ -940,6 +940,7 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
         a, b = max(a, t0), min(b, t1)
         if a >= b: continue
         rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4    # RVM memory, restarted per window
+        last_shape = None
         for t, fr in frames(work, a, b):
             fi = int(round(t * FPS))
             # 6 Dec 2026: u2net makes one cut-out every MATTE_STEP frames (Mattes.get reuses the nearest within 2)
@@ -950,6 +951,8 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
             y0 = round(top * 960 / H)
             if use_rvm:
                 x = np.asarray(Image.fromarray(fr[top:]).resize((540, 960 - y0), Image.BILINEAR), np.float32) / 255.0
+                if x.shape != last_shape:                   # strip height changed (new part / B-roll): RVM memory is size-bound
+                    rec, last_shape = [np.zeros((1, 1, 1, 1), np.float32)] * 4, x.shape
                 _, pha, *rec = sess.run(None, {"src": x.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1],
                                                "r3i": rec[2], "r4i": rec[3],
                                                "downsample_ratio": np.array([0.375], np.float32)})
