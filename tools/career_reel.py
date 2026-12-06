@@ -990,10 +990,20 @@ def mix_audio(spec, work):
     return path
 
 
+def _tmp_list():
+    """A closed temp .txt (an open mkstemp handle blocks delete on Windows)."""
+    fd, name = tempfile.mkstemp(suffix=".txt"); os.close(fd); return Path(name)
+
+
+def _drop(p):
+    try: p.unlink()
+    except OSError: pass                                 # temp file; never fail the reel over it
+
+
 def cmd_join(spec_f, work, out, chunks):
     spec = load_spec(spec_f)
     pre = mix_audio(spec, work)
-    lst = Path(tempfile.mkstemp(suffix=".txt")[1])
+    lst = _tmp_list()
     lst.write_text("".join(f"file '{Path(c).resolve()}'\n" for c in chunks))
     lufs = spec.get("lufs", -14)
     meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(pre), "-af",
@@ -1005,7 +1015,7 @@ def cmd_join(spec_f, work, out, chunks):
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(pre),
          "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", ln,
          "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)])
-    lst.unlink()
+    _drop(lst)
     print(f"wrote {out}")
 
 
