@@ -295,14 +295,25 @@ def cmd_place(base, work, out, t0=None, t1=None):
     print(f"wrote {out} ({t0:.1f}-{t1:.1f}s) with {len(shots)} b-roll shots")
 
 
+def _tmp_list():
+    """A closed temp .txt (an open mkstemp handle blocks delete on Windows)."""
+    import tempfile
+    fd, name = tempfile.mkstemp(suffix=".txt"); os.close(fd); return Path(name)
+
+
+def _drop(p):
+    try: p.unlink()
+    except OSError: pass                                 # temp file; never fail the reel over it
+
+
 def cmd_join(base, out, chunks):
     """Concatenate video-only chunks and add the base video's original audio."""
-    import tempfile; lst = Path(tempfile.mkstemp(suffix=".txt")[1])
+    import tempfile; lst = _tmp_list()
     lst.write_text("".join(f"file '{Path(c).resolve()}'\n" for c in chunks))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(base),
                     "-map", "0:v", "-map", "1:a?", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     "-movflags", "+faststart", str(out)], check=True)
-    lst.unlink()
+    _drop(lst)
     print(f"wrote {out} from {len(chunks)} chunks")
 
 
