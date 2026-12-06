@@ -947,6 +947,18 @@ def music_bed(dur, sr=48000, bpm=96):
     return x / (np.abs(x).max() + 1e-9)
 
 
+def _smooth(x, k):
+    """Same result as np.convolve(x, np.ones(k) / k, mode="same"), but O(n) via a running sum
+    (the direct convolve took 10+ min on a 30 s reel)."""
+    n = len(x)
+    if n < k or k < 2:
+        return np.convolve(x, np.ones(k) / k, mode="same")
+    c = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)])
+    i = np.arange(n) + (k - 1) // 2                         # index into the full convolution
+    hi = np.minimum(i + 1, n); lo = np.maximum(i - k + 1, 0)
+    return ((c[hi] - c[lo]) / k).astype(np.float32)
+
+
 def mix_audio(spec, work):
     import wave
     with wave.open(str(Path(work) / "voice.wav")) as w:
@@ -967,9 +979,9 @@ def mix_audio(spec, work):
         else:
             bed = music_bed(len(out) / sr, sr, spec.get("music_bpm", 96))[:len(out)]
         env = np.abs(v); k = int(0.25 * sr)
-        env = np.convolve(env, np.ones(k) / k, mode="same")
+        env = _smooth(env, k)
         duck = np.where(env > 0.01, spec.get("music_under", 0.05), spec.get("music_gap", 0.10))
-        duck = np.convolve(duck, np.ones(k) / k, mode="same")
+        duck = _smooth(duck, k)
         n = min(len(out), len(bed), len(duck)); out[:n] += bed[:n] * duck[:n]   # lengths can differ by 1 sample
     path = Path(work) / "mix_pre.wav"
     with wave.open(str(path), "wb") as w:
