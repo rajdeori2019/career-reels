@@ -701,6 +701,11 @@ def bg_replace(base, matte, cfg):
         bg = _BG[key]
     a = np.asarray(mi, np.float32)[..., None] / 255
     out = rgb * a + bg * (1 - a)
+    if cfg.get("outline"):                                  # white outline: separates dark hair from the background
+        k = int(cfg["outline"]) | 1
+        ring = (np.asarray(rank_filter(mi, k, "max"), np.float32) / 255)[..., None] - a
+        ring = np.clip(ring * 2.0, 0, 1)
+        out = out * (1 - ring) + 255 * ring
     return Image.fromarray(out.clip(0, 255).astype(np.uint8)).convert("RGBA")
 
 

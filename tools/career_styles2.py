@@ -821,5 +821,62 @@ class MinimalCaptions:    # C5 small clean captions, current word underlined (re
                 return
 
 
-ELEMENTS.update({"header": SectionHeader, "build_card": BuildCard, "keyword": KeywordSlam, "typing_box": TypingBox,
+class CoverCard:          # opening title, first ~2.5 s: the thumbnail's black card, key word on yellow
+    """{"type": "cover_card", "text": "HR WANTS YOUR *PAYSLIP*", "from": 0, "to": 2.5, "y": 190}
+    Same look as the reel cover / YouTube thumbnail, over the live video (never a frozen frame)."""
+    def __init__(self, s):
+        self.s = s; self.img = self._build()
+    def _build(self):
+        tr = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2013": "-", "\u2014": "-", "\u2018": "'", "\u2019": "'",
+                            "\u201c": '"', "\u201d": '"'})
+        raw = " ".join(str(self.s.get("text", "")).translate(tr).upper().split())
+        words, hi = [], set()
+        for i, w in enumerate(raw.split()):
+            if "*" in w: hi.add(i)
+            words.append(w.replace("*", ""))
+        if not words: return None
+        if not hi: hi = {len(words) - 1}
+        probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+        maxw, size = W - 170, 116
+        while True:
+            f = font(size); lines, cur = [], []
+            for i, w in enumerate(words):
+                if cur and probe.textlength(" ".join(words[j] for j in cur + [i]), font=f) > maxw:
+                    lines.append(cur); cur = [i]
+                else:
+                    cur.append(i)
+            if cur: lines.append(cur)
+            if size <= 60 or (len(lines) <= 3 and all(probe.textlength(" ".join(words[j] for j in l), font=f) <= maxw
+                                                      for l in lines)):
+                break
+            size -= 6
+        lh, pad = int(size * 1.16), 46
+        bw, bh = W - 90, len(lines) * lh + pad * 2
+        im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=36, fill=(17, 17, 17, 238))
+        y = pad
+        for l in lines:
+            lw = probe.textlength(" ".join(words[j] for j in l), font=f); x = (bw - lw) / 2
+            for j in l:
+                ww = probe.textlength(words[j], font=f)
+                if j in hi:
+                    d.rectangle([x - 12, y + size * 0.04, x + ww + 12, y + size * 1.1], fill=YELLOW)
+                    d.text((x, y), words[j], font=f, fill=INK)
+                else:
+                    d.text((x, y), words[j], font=f, fill=WHITE)
+                x += ww + probe.textlength(" ", font=f)
+            y += lh
+        return im
+    def active(self, t): return self.s.get("from", 0) <= t <= self.s.get("to", 2.5)
+    def draw(self, c, t):
+        if self.img is None or not self.active(t): return
+        a, b = self.s.get("from", 0), self.s.get("to", 2.5)
+        k = max(0.0, min(1.0, (t - a) / 0.12, (b - t) / 0.25))
+        im = self.img
+        if k < 1:
+            im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * k)))
+        c.alpha_composite(im, ((W - im.width) // 2, int(self.s.get("y", 190))))
+
+
+ELEMENTS.update({"cover_card": CoverCard, "header": SectionHeader, "build_card": BuildCard, "keyword": KeywordSlam, "typing_box": TypingBox,
                  "pop_bg": PopBackground, "serif_title": SerifTitle})

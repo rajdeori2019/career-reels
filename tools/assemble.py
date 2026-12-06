@@ -16,7 +16,7 @@ from pathlib import Path
 # Instead the frame is scaled to LANDSCAPE_H tall, centre-cut to 1080 wide and sat at the BOTTOM of the 9:16
 # canvas (dark band on top). Meant for the navy studio: the band and the room are replaced by the navy wall,
 # so you stand in the frame at a normal size, head + chest, like the phone recordings.
-LANDSCAPE_H = int(os.environ.get("CR_LANDSCAPE_H", "1200"))
+LANDSCAPE_H = int(os.environ.get("CR_LANDSCAPE_H", "1050"))
 PORTRAIT_VF = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
 LANDSCAPE_VF = f"scale=-2:{LANDSCAPE_H},crop=1080:{LANDSCAPE_H},pad=1080:1920:0:{1920 - LANDSCAPE_H}:color=0x101010"
 
