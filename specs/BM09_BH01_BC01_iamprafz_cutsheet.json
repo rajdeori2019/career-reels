@@ -1,0 +1,400 @@
+{
+ "reel": "BM09_BH01_BC01_iamprafz",
+ "source": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/real/src_real.mp4",
+ "speed": 1.2,
+ "handle": "@iamprafz",
+ "cover": "IS 1 LINE SE *OFFER* GAYA",
+ "music_file": "D:/Prafulla Goal/Career Reels/Music/Monkeys20Monkeys.mp3",
+ "music_start": 41.1,
+ "gate1": "6 Dec 2026: no background change; only the approved style sheet; every angle about 3 s; more motion graphics, SFX, VFX; cut every retake",
+ "lines": [
+  {
+   "islands": [
+    [
+     27.77,
+     28.04
+    ],
+    [
+     28.46,
+     29.66
+    ],
+    [
+     29.98,
+     31.65
+    ]
+   ],
+   "text": "Aap kuch aur bolte ho, HR kuch aur sunta hai.",
+   "kw": {
+    "small": "aap kuch aur bolte ho",
+    "big": "HR SUNTA HAI",
+    "dt": 2.2,
+    "dur": 1.6
+   }
+  },
+  {
+   "islands": [
+    [
+     52.34,
+     53.48
+    ]
+   ],
+   "text": "HR poochta hai,",
+   "label": "HR",
+   "label_to": 60.43,
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/hr_asks.mp4"
+  },
+  {
+   "islands": [
+    [
+     58.76,
+     60.43
+    ]
+   ],
+   "text": "Aapka koi sawaal hai humse?",
+   "kw": {
+    "small": "interview ka last minute",
+    "big": "KOI SAWAAL?",
+    "dt": 0.2
+   }
+  },
+  {
+   "islands": [
+    [
+     65.19,
+     66.67
+    ]
+   ],
+   "text": "Aur candidate bolta hai,",
+   "label": "Candidate",
+   "label_to": 74.03,
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/cand_answers.mp4"
+  },
+  {
+   "islands": [
+    [
+     71.21,
+     71.96
+    ],
+    [
+     72.21,
+     73.05
+    ],
+    [
+     73.56,
+     74.03
+    ]
+   ],
+   "text": "Nahi ma'am, sab clear hai. Thank you.",
+   "kw": {
+    "small": "nahi ma'am",
+    "big": "SAB CLEAR",
+    "dt": 0.8,
+    "dur": 1.2,
+    "color": "white"
+   },
+   "sticker": "cross",
+   "sticker_to": 73.5
+  },
+  {
+   "islands": [
+    [
+     90.36,
+     91.9
+    ]
+   ],
+   "text": "Poora interview accha gaya.",
+   "kw": {
+    "small": "poora interview",
+    "big": "ACCHA GAYA",
+    "dt": 0.3,
+    "dur": 1.1,
+    "plate": true
+   },
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/interview.mp4",
+   "broll_at": [
+    90.46,
+    92.0
+   ]
+  },
+  {
+   "islands": [
+    [
+     102.83,
+     103.33
+    ],
+    [
+     106.51,
+     107.41
+    ],
+    [
+     107.76,
+     108.38
+    ],
+    [
+     108.7,
+     109.48
+    ]
+   ],
+   "text": "Lekin is line pe interviewer sunta hai:",
+   "kw": {
+    "small": "lekin is line pe",
+    "big": "INTERVIEWER",
+    "dt": 4.0,
+    "dur": 1.6,
+    "plate": true
+   },
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/hr_listens.mp4",
+   "broll_at": [
+    107.76,
+    109.58
+   ]
+  },
+  {
+   "islands": [
+    [
+     114.32,
+     115.19
+    ],
+    [
+     115.43,
+     116.14
+    ],
+    [
+     116.32,
+     116.94
+    ]
+   ],
+   "text": "Candidate interested nahi hai.",
+   "kw": {
+    "small": "candidate",
+    "big": "INTEREST NAHI",
+    "dur": 2.2
+   }
+  },
+  {
+   "islands": [
+    [
+     134.36,
+     135.56
+    ],
+    [
+     135.85,
+     137.24
+    ]
+   ],
+   "text": "Agar aap candidate ho, aapko yeh poochna chahiye:",
+   "kw": {
+    "small": "aapko yeh",
+    "big": "POOCHNA HAI",
+    "dt": 1.4,
+    "dur": 1.4
+   }
+  },
+  {
+   "islands": [
+    [
+     139.39,
+     139.93
+    ],
+    [
+     142.55,
+     143.49
+    ]
+   ],
+   "text": "Haan sir, question hai mera.",
+   "label": "Candidate",
+   "kw": {
+    "small": "haan sir",
+    "big": "QUESTION HAI",
+    "dt": 0.6,
+    "dur": 1.3,
+    "color": "white"
+   }
+  },
+  {
+   "islands": [
+    [
+     144.75,
+     145.52
+    ],
+    [
+     146.02,
+     147.32
+    ],
+    [
+     147.74,
+     148.2
+    ],
+    [
+     148.35,
+     149.65
+    ]
+   ],
+   "text": "Is role mein pehle teen mahine mein, accha kaam kaisa dikhega?",
+   "kw": [
+    {
+     "small": "pehle",
+     "big": "3 MAHINE",
+     "dt": 1.25,
+     "dur": 1.3,
+     "color": "white",
+     "size": 130
+    },
+    {
+     "small": "pehle teen mahine mein",
+     "big": "ACCHA KAAM?",
+     "dt": 3.0,
+     "dur": 1.6
+    }
+   ],
+   "sticker": "check",
+   "sticker_to": 147.85
+  },
+  {
+   "islands": [
+    [
+     168.84,
+     169.93
+    ],
+    [
+     171.01,
+     171.3
+    ],
+    [
+     171.55,
+     172.61
+    ],
+    [
+     172.8,
+     173.26
+    ],
+    [
+     173.69,
+     174.0
+    ],
+    [
+     174.21,
+     175.04
+    ]
+   ],
+   "text": "Ek sawaal, aur iss ek sawaal se candidate colleague ban jaata hai.",
+   "kw": {
+    "small": "candidate se",
+    "big": "COLLEAGUE",
+    "dt": 4.0,
+    "dur": 1.6,
+    "plate": true,
+    "size": 120
+   },
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/team.mp4",
+   "broll_at": [
+    173.69,
+    175.14
+   ]
+  },
+  {
+   "islands": [
+    [
+     194.99,
+     195.31
+    ],
+    [
+     196.25,
+     197.16
+    ],
+    [
+     197.49,
+     198.55
+    ]
+   ],
+   "text": "Is question ka aap kya jawab doge?",
+   "kw": {
+    "small": "is question ka",
+    "big": "AAPKA JAWAB?",
+    "dt": 1.2,
+    "dur": 1.6
+   }
+  },
+  {
+   "islands": [
+    [
+     200.19,
+     200.87
+    ],
+    [
+     201.13,
+     201.78
+    ],
+    [
+     202.41,
+     203.52
+    ],
+    [
+     203.74,
+     204.59
+    ],
+    [
+     204.8,
+     205.6
+    ]
+   ],
+   "text": "Aapka jawab comment karo, main bataunga recruiter kya sochta hai."
+  }
+ ],
+ "header": [
+  {
+   "num": "#1",
+   "text": "Galti",
+   "from_line": 5,
+   "to_line": 7
+  },
+  {
+   "num": "#2",
+   "text": "Sahi sawaal",
+   "from_line": 8,
+   "to_line": 10
+  }
+ ],
+ "glitch_lines": [
+  5,
+  8
+ ],
+ "stamp": {
+  "text": "Yahin gaya offer",
+  "at": 73.6,
+  "dur": 0.6
+ },
+ "typing_box": {
+  "line": 10,
+  "text": "Pehle 3 mahine mein accha kaam kaisa dikhega?",
+  "label": "Aap"
+ },
+ "build_card": {
+  "line": 11,
+  "title": "Ek sahi sawaal",
+  "to": 173.6,
+  "chips": [
+   [
+    "Interest dikhta hai",
+    0.6
+   ],
+   [
+    "Soch dikhti hai",
+    171.6
+   ]
+  ],
+  "badge": [
+   "Sahi",
+   172.6
+  ]
+ },
+ "comment_keyword": {
+  "line": 13,
+  "keyword": "JAWAB"
+ },
+ "shake_line": 7,
+ "punch_lines": [
+  7,
+  11
+ ]
+}
