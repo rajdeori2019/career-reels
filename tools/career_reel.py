@@ -701,6 +701,17 @@ def bg_replace(base, matte, cfg):
         bg = _BG[key]
     a = np.asarray(mi, np.float32)[..., None] / 255
     out = rgb * a + bg * (1 - a)
+    if cfg.get("outline"):                                  # white outline: separates dark hair from the background
+        # 6 Dec 2026: the ring starts exactly where the last visible hair pixel ends (no navy gap, no line
+        # cutting into the hair): grown from a hard mask of everything that shows, not from the soft matte
+        k = int(cfg["outline"]) | 1
+        soft = Image.fromarray((a[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5))
+        hard = soft.point(lambda v: 255 if v > 90 else 0)    # smooth contour where the person is clearly visible
+        grown = np.asarray(rank_filter(hard, k, "max"), np.float32) / 255
+        ring = np.clip(grown - np.asarray(hard, np.float32) / 255, 0, 1)   # covers the faint old-wall rim too
+        ring = np.asarray(Image.fromarray((ring * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0)),
+                          np.float32)[..., None] / 255
+        out = out * (1 - ring) + 255 * ring
     return Image.fromarray(out.clip(0, 255).astype(np.uint8)).convert("RGBA")
 
 
@@ -940,6 +951,7 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
         a, b = max(a, t0), min(b, t1)
         if a >= b: continue
         rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4    # RVM memory, restarted per window
+        last_shape = None
         for t, fr in frames(work, a, b):
             fi = int(round(t * FPS))
             # 6 Dec 2026: u2net makes one cut-out every MATTE_STEP frames (Mattes.get reuses the nearest within 2)
@@ -950,6 +962,8 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
             y0 = round(top * 960 / H)
             if use_rvm:
                 x = np.asarray(Image.fromarray(fr[top:]).resize((540, 960 - y0), Image.BILINEAR), np.float32) / 255.0
+                if x.shape != last_shape:                   # strip height changed (new part / B-roll): RVM memory is size-bound
+                    rec, last_shape = [np.zeros((1, 1, 1, 1), np.float32)] * 4, x.shape
                 _, pha, *rec = sess.run(None, {"src": x.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1],
                                                "r3i": rec[2], "r4i": rec[3],
                                                "downsample_ratio": np.array([0.375], np.float32)})
