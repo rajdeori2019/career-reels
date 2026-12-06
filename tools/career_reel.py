@@ -712,8 +712,10 @@ def compose(spec, els, t, frame):
     if dx or dy:
         zf = np.asarray(Image.fromarray(zf).transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy), Image.BILINEAR))
     bgr = spec.get("bg_replace"); _bg_done = False
-    if bgr and spec.get("_broll") and spec.get("_mattes") and any(r["start"] <= t < r["end"] for r in spec.get("broll", [])):
-        _m = spec["_mattes"].get(t)                  # 23 Nov 2026: navy swap BEFORE the B-roll fade, else the real room shows in the fade-out
+    if bgr and spec.get("_mattes"):
+        # 23 Nov 2026: navy swap BEFORE the B-roll fade, else the real room shows in the fade-out.
+        # 6 Dec 2026: and before effects for every frame, else the swap cuts holes in a split-screen panel
+        _m = spec["_mattes"].get(t)
         if _m is not None:
             _m = Image.fromarray(apply_zoom(np.stack([np.asarray(_m)] * 3, -1), z, ox, oy)[..., 0])
             if dx or dy: _m = _m.transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy), Image.BILINEAR)
@@ -910,28 +912,59 @@ def cmd_render(spec_f, work, out, t0=None, t1=None):
     print(f"wrote {out} ({t0:.2f}-{t1:.2f}s, {n} frames)")
 
 
+def pad_rows(fr, flat=6, dark=40):
+    """Rows of flat dark padding at the top of a frame (assemble.py puts landscape clips at the bottom of the
+    9:16 canvas). 0 when there is none. Every row must be one flat dark colour."""
+    g = fr.max(-1).astype(np.int16)
+    rng = g.max(1) - g.min(1)
+    ok = (rng <= flat) & (g.max(1) <= dark)
+    n = int(np.argmin(ok)) if not ok.all() else len(ok)
+    return n if n >= 40 else 0
+
+
 def cmd_matte(spec_f, work, model, t0=None, t1=None):
-    """Person mattes (u2net_human_seg ONNX) for frames inside behind-you windows. Cached in WORK/matte."""
+    """Person mattes for frames inside behind-you windows (navy studio: every frame). Cached in WORK/matte as
+    540x960 PNGs. Model: Robust Video Matting (rvm_*.onnx, keeps hair, steady across frames; used when it sits
+    next to the u2net file) or u2net_human_seg.onnx (older, loses dark hair on a dark wall)."""
     import onnxruntime as ort
     spec = load_spec(spec_f, work); d = Path(work) / "matte"; d.mkdir(exist_ok=True)
+    rvm = Path(model).with_name("rvm_mobilenetv3_fp32.onnx")
+    if "rvm" not in Path(model).name.lower() and rvm.exists() and os.environ.get("CR_MATTE_MODEL", "rvm") == "rvm":
+        model = str(rvm)
+    use_rvm = "rvm" in Path(model).name.lower()
     so = ort.SessionOptions(); so.intra_op_num_threads = os.cpu_count() or 2
     sess = ort.InferenceSession(model, so, providers=["CPUExecutionProvider"]); name = sess.get_inputs()[0].name
+    step = 1 if use_rvm else MATTE_STEP                 # RVM is fast at half size and wants every frame (it tracks)
     t0 = float(t0 or 0); t1 = float(t1) if t1 is not None else spec["_dur"]; n = 0
     for a, b in behind_windows(spec):
         a, b = max(a, t0), min(b, t1)
         if a >= b: continue
+        rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4    # RVM memory, restarted per window
         for t, fr in frames(work, a, b):
             fi = int(round(t * FPS))
-            # 6 Dec 2026: one cut-out every MATTE_STEP frames (Mattes.get reuses the nearest within 2 frames);
-            # a talking head moves little in 1/10 s, and this step was the slowest part of a reel
-            if fi % MATTE_STEP and int(round(b * FPS)) - fi > 1: continue
+            # 6 Dec 2026: u2net makes one cut-out every MATTE_STEP frames (Mattes.get reuses the nearest within 2)
+            if fi % step and int(round(b * FPS)) - fi > 1: continue
             p = d / f"{fi:05d}.png"
-            if p.exists(): continue
-            x = np.asarray(Image.fromarray(fr).resize((320, 320), Image.BILINEAR), np.float32) / 255.0
-            x = ((x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).transpose(2, 0, 1)[None].astype(np.float32)
-            o = sess.run(None, {name: x})[0][0, 0]; o = (o - o.min()) / (o.max() - o.min() + 1e-8)
-            Image.fromarray((o * 255).astype(np.uint8)).resize((540, 960), Image.BILINEAR).save(p); n += 1
-    print(f"mattes: {n} new frames in {d}")
+            if p.exists() and not use_rvm: continue
+            top = pad_rows(fr)                              # landscape clip on a 9:16 canvas: flat band on top
+            y0 = round(top * 960 / H)
+            if use_rvm:
+                x = np.asarray(Image.fromarray(fr[top:]).resize((540, 960 - y0), Image.BILINEAR), np.float32) / 255.0
+                _, pha, *rec = sess.run(None, {"src": x.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1],
+                                               "r3i": rec[2], "r4i": rec[3],
+                                               "downsample_ratio": np.array([0.375], np.float32)})
+                o = pha[0, 0]
+                if p.exists(): continue                     # kept warm through cached frames, nothing to write
+                cut = Image.fromarray((np.clip(o, 0, 1) * 255).astype(np.uint8))
+            else:
+                x = np.asarray(Image.fromarray(fr[top:]).resize((320, 320), Image.BILINEAR), np.float32) / 255.0
+                x = ((x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).transpose(2, 0, 1)[None].astype(np.float32)
+                o = sess.run(None, {name: x})[0][0, 0]; o = (o - o.min()) / (o.max() - o.min() + 1e-8)
+                cut = Image.fromarray((o * 255).astype(np.uint8)).resize((540, 960 - y0), Image.BILINEAR)
+            m = Image.new("L", (540, 960), 0)               # the band is never the person
+            m.paste(cut, (0, y0))
+            m.save(p); n += 1
+    print(f"mattes ({'RVM' if use_rvm else 'u2net'}): {n} new frames in {d}")
 
 
 # ---------------- audio ----------------
