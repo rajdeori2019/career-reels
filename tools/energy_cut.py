@@ -1,0 +1,170 @@
+"""30-Day "Energy Cut" (approved by Prafulla on BM09, 6 Dec 2026): webcam / landscape clips, real room, no
+background change, a new camera angle at least every 2.8 s, stock cutaways, a graphic on almost every line, SFX.
+
+Two steps:
+  python energy_cut.py frame  <src.mp4 (assembled 1080x1920, landscape strip at the bottom)> <out.mp4>
+      -> moves you into the upper half (face where approved reels have it), dark wall above, jacket fades to
+         black below, so words and captions sit on your chest, never on your face. No cut-out, no new background.
+  python energy_cut.py spec   <cutsheet.json> <spec.json>
+      -> engine spec from a cut sheet (the editor's decisions). Then: spec_lint, cut, storyboard, render.
+
+Cut sheet (times in SOURCE seconds; islands = stretches of speech to KEEP, picked with retake_ear.py + transcript):
+{
+ "reel": "BM09_BH01_BC01_iamprafz", "source": ".../src_real.mp4", "speed": 1.2, "handle": "@iamprafz",
+ "cover": "IS 1 LINE SE *OFFER* GAYA",                      # opening title = thumbnail text (first 2.6 s)
+ "music_file": ".../Music/x.mp3", "music_start": 41.1,
+ "lines": [ {"islands": [[27.77, 28.04], [28.46, 29.66]], "text": "Aap kuch aur bolte ho, ...",
+             "kw": {"small": "...", "big": "HR SUNTA HAI", "dt": 2.2, "dur": 1.6, "color": "yellow", "plate": false},  # or a list
+             "label": "HR", "broll": "path/clip.mp4", "broll_at": [52.28, 53.58], "sticker": "cross"} , ...],
+ "header": [{"num": "#1", "text": "Galti", "from_line": 5, "to_line": 7}, ...],
+ "glitch_lines": [5, 8],                                    # X4 at the start of these lines (section turns)
+ "stamp": {"text": "Yahin gaya offer", "at": 73.6, "dur": 0.6},      # P5
+ "typing_box": {"line": 10, "text": "...", "label": "Aap"},          # P6
+ "build_card": {"line": 11, "title": "...", "chips": [["Interest dikhta hai", 0.6], ["...", 171.6]], "badge": ["Sahi", 172.6]},
+ "comment_keyword": {"line": 13, "keyword": "JAWAB"},                 # E2, E1 Save & Share follows the last line
+ "shake_line": 7, "punch_lines": [7, 11]                              # one shake, max two punch-ins (style guide)
+}
+"""
+import json, subprocess, sys
+from pathlib import Path
+
+ENERGY_LOOK = {"brightness": 0.045, "contrast": 1.12, "saturation": 1.15, "vibrance": 0.2, "gamma": 1.05,
+               "warm": 0.03, "vignette": 0.2}
+FRAMES = [[1.0, 1.03], [1.11, 1.13], [1.05, 1.07]]      # wide / close / medium, never the same twice in a row
+MAX_SHOT = 2.8                                          # a new angle at least every 2.8 s
+PRE, POST, MERGE = 0.06, 0.10, 0.30                     # handles around kept speech; gaps < 0.3 s stay natural
+
+
+def cmd_frame(src, out, strip_h=1050, top=300):
+    """Landscape strip (bottom of the assembled canvas) -> moved up, dark top, jacket fading to black."""
+    import numpy as np
+    from PIL import Image
+    a = np.zeros((1920, 1080), np.float32)
+    a[:top] = 1; a[top:top + 160] = np.linspace(1, 0, 160)[:, None] ** 1.5
+    a[top + 780:top + 1080] = np.linspace(0, 1, 300)[:, None] ** 1.2; a[top + 1080:] = 1
+    rgba = np.zeros((1920, 1080, 4), np.uint8); rgba[..., 3] = (a * 255).astype(np.uint8)
+    fade = Path(out).with_suffix(".fade.png"); Image.fromarray(rgba, "RGBA").save(fade)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-i", str(fade), "-filter_complex",
+                    f"[0:v]crop=1080:{strip_h}:0:{1920 - strip_h},scale=1080:1080,pad=1080:1920:0:{top}:black[v];"
+                    "[v][1:v]overlay=0:0,format=yuv420p", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "17",
+                    "-c:a", "copy", str(out)], check=True)
+    print(f"wrote {out}")
+
+
+def _first_kw(ln):
+    k = ln.get("kw") or {}
+    return k[0] if isinstance(k, list) and k else (k if isinstance(k, dict) else {})
+
+
+def build(cs):
+    speed = cs.get("speed", 1.2)
+    lines = cs["lines"]
+    segs = []
+    for ln in lines:
+        for a, b in ln["islands"]:
+            a, b = round(a - PRE, 2), round(b + POST, 2)
+            if segs and a - segs[-1][1] <= MERGE and a > segs[-1][0]:
+                segs[-1][1] = b
+            else:
+                segs.append([a, b])
+    segs.append([segs[-1][1], round(segs[-1][1] + 1.3, 2)])          # hold for the Save & Share pill
+
+    def out(t):
+        acc = 0.0
+        for a, b in segs:
+            if t < a: return acc / speed
+            if t <= b: return (acc + t - a) / speed
+            acc += b - a
+        return acc / speed
+
+    def src_at(o):
+        acc = 0.0
+        for a, b in segs:
+            if acc + (b - a) >= o * speed: return a + o * speed - acc
+            acc += b - a
+        return segs[-1][1]
+
+    dur = out(1e9)
+    L = {i: (ln["islands"][0][0], ln["islands"][-1][1]) for i, ln in enumerate(lines)}
+    starts = sorted({round(out(a), 3) for a, _ in segs})
+    shots = []
+    for i, s in enumerate(starts):
+        e = starts[i + 1] if i + 1 < len(starts) else dur
+        n = max(1, -(-(e - s) // MAX_SHOT))
+        shots += [s + k * (e - s) / n for k in range(int(n))]
+    zoom = [[round(t, 3), *FRAMES[i % 3]] for i, t in enumerate(shots)]
+
+    els, sfx, broll, stickers = [], [["whoosh", L[0][0]]], [], []
+    if cs.get("cover"):
+        els.append({"type": "cover_card", "text": cs["cover"], "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 205})
+    for i, ln in enumerate(lines):
+        a, b = L[i]
+        for k in ([ln["kw"]] if isinstance(ln.get("kw"), dict) else ln.get("kw") or []):
+            at = a + k.get("dt", 0)
+            els.append({"type": "keyword", "small": k.get("small", ""), "big": k["big"], "at": at, "dur": k.get("dur", 1.5),
+                        "y": 1330, "size": k.get("size", 110), "color": k.get("color", "yellow"), **({"plate": True} if k.get("plate") else {})})
+            sfx.append(["pop", at])
+        if ln.get("label"):
+            els.append({"type": "skit_label", "text": ln["label"], "from": a, "to": ln.get("label_to", b), "y": 1250})
+        if ln.get("broll"):
+            s0, s1 = ln.get("broll_at", [a - 0.06, b + 0.1])
+            broll.append({"start": s0, "end": s1, "clip": ln["broll"]}); sfx.append(["swish", s0])
+        if ln.get("sticker"):
+            stickers.append({"kind": ln["sticker"], "from": a, "to": ln.get("sticker_to", b), "x": 930, "y": 1080})
+    for h in cs.get("header", []):
+        els.append({"type": "header", "y": 110, "items": [{"num": x["num"], "text": x["text"], "from": L[x["from_line"]][0],
+                                                            "to": L[x["to_line"]][1]} for x in cs["header"]]})
+        break
+    if cs.get("stamp"):
+        st = cs["stamp"]
+        els.append({"type": "stamp", "text": st["text"], "from": st["at"], "to": st["at"] + st.get("dur", 0.6), "y": 700,
+                    "size": 84, "plate": True}); sfx.append(["whoosh", st["at"]])
+    if cs.get("typing_box"):
+        tb = cs["typing_box"]; a, b = L[tb["line"]]
+        els.append({"type": "typing_box", "label": tb.get("label", "Aap"), "text": tb["text"], "size": 38, "w": 1040,
+                    "from": a, "to": b + 0.6, "type_dur": tb.get("type_dur", 3.0), "y": 270}); sfx.append(["chime", a])
+    if cs.get("build_card"):
+        bc = cs["build_card"]; a, b = L[bc["line"]]
+        el = {"type": "build_card", "title": bc["title"], "icon": bc.get("icon", "?"), "from": a, "to": bc.get("to", b), "y": 200,
+              "chips": [{"text": t, "at": (a + x if x < 30 else x)} for t, x in bc.get("chips", [])]}
+        if bc.get("badge"): el["badge"] = {"text": bc["badge"][0], "at": bc["badge"][1]}
+        els.append(el); sfx.append(["chime", a])
+    if cs.get("comment_keyword"):
+        ck = cs["comment_keyword"]; a = L[ck["line"]][0] + 0.2
+        els.append({"type": "comment_keyword", "keyword": ck["keyword"], "from": a, "y": 1300}); sfx.append(["chime", a])
+    last = L[len(lines) - 1][1]
+    sfx.append(["chime", last + 0.15])
+    effects = [{"type": "glitch", "at": L[i][0] - 0.05, "dur": 0.33} for i in cs.get("glitch_lines", [])]
+    sfx += [["swish", L[i][0]] for i in cs.get("glitch_lines", [])]
+    codes = ["C5", "L1", "M1", "P6", "B9", "B10", "B11", "E1", "E2", "M3", "S1", "S2", "G1", "A1", "X4", "P5", "R1"]
+    codes += sorted({{"cross": "K6", "check": "K5", "question": "K2", "briefcase": "K7", "share": "K8", "link": "K3",
+                      "chat": "K1", "doc": "K4"}[s["kind"]] for s in stickers})
+    if any(ln.get("label") for ln in lines): codes.append("H2")
+    return {
+        "speed": speed, "time_base": "source", "bg_change": False, "look": ENERGY_LOOK,
+        "caption_style": {"style": "minimal", "y": 1480, "size": 52, "max_words": 4},
+        "lufs": -14, "sfx_db": -22, "zoom_levels": [[1.0, 1.02], [1.02, 1.04]], "zoom": zoom, "zoom_origin": [0.5, 0.4],
+        "energy": {"cut_flash": 0.12, "punch": 0.07},
+        "reel": cs["reel"], "source": cs["source"], "segments": segs, "cover_text": cs.get("cover", ""),
+        "captions": [{"from": round(ln["islands"][0][0] - PRE, 2), "to": round(ln["islands"][-1][1] + POST, 2), "text": ln["text"]}
+                     for ln in lines],
+        "elements": els, "effects": effects, "stickers": stickers, "broll": broll, "bigwords": [],
+        "save": {"at": last + 0.15, "text": "Save & Share", "share_icon": True, "handle": cs.get("handle", "@iamprafz"), "y": 1580},
+        "punches": [L[i][0] + _first_kw(lines[i]).get("dt", 0) for i in cs.get("punch_lines", [])][:2],
+        "shakes": [L[cs["shake_line"]][0] + 0.05] if cs.get("shake_line") is not None else [],
+        "sfx": sorted(sfx, key=lambda x: x[1]),
+        "music": True, "music_file": cs.get("music_file", ""), "music_start": cs.get("music_start", 0),
+        "style_codes": codes,
+        "approvals": {"gate1": cs.get("gate1", ""), "gate2": cs.get("gate2", "")},
+    }
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 4 and sys.argv[1] == "frame":
+        cmd_frame(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) >= 4 and sys.argv[1] == "spec":
+        spec = build(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
+        Path(sys.argv[3]).write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"wrote {sys.argv[3]}: {len(spec['segments'])} segments, {len(spec['zoom'])} angles")
+    else:
+        print(__doc__)

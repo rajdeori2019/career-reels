@@ -1,0 +1,748 @@
+{
+ "speed": 1.2,
+ "time_base": "source",
+ "bg_change": false,
+ "look": {
+  "brightness": 0.045,
+  "contrast": 1.12,
+  "saturation": 1.15,
+  "vibrance": 0.2,
+  "gamma": 1.05,
+  "warm": 0.03,
+  "vignette": 0.2
+ },
+ "caption_style": {
+  "style": "minimal",
+  "y": 1480,
+  "size": 52,
+  "max_words": 4
+ },
+ "lufs": -14,
+ "sfx_db": -22,
+ "zoom_levels": [
+  [
+   1.0,
+   1.02
+  ],
+  [
+   1.02,
+   1.04
+  ]
+ ],
+ "zoom": [
+  [
+   0.0,
+   1.0,
+   1.03
+  ],
+  [
+   1.683,
+   1.11,
+   1.13
+  ],
+  [
+   3.367,
+   1.05,
+   1.07
+  ],
+  [
+   4.45,
+   1.0,
+   1.03
+  ],
+  [
+   5.975,
+   1.11,
+   1.13
+  ],
+  [
+   7.342,
+   1.05,
+   1.07
+  ],
+  [
+   9.008,
+   1.0,
+   1.03
+  ],
+  [
+   9.533,
+   1.11,
+   1.13
+  ],
+  [
+   10.95,
+   1.05,
+   1.07
+  ],
+  [
+   11.5,
+   1.0,
+   1.03
+  ],
+  [
+   14.108,
+   1.11,
+   1.13
+  ],
+  [
+   16.425,
+   1.05,
+   1.07
+  ],
+  [
+   18.958,
+   1.0,
+   1.03
+  ],
+  [
+   19.542,
+   1.11,
+   1.13
+  ],
+  [
+   20.458,
+   1.05,
+   1.07
+  ],
+  [
+   21.233,
+   1.0,
+   1.03
+  ],
+  [
+   22.812,
+   1.11,
+   1.13
+  ],
+  [
+   24.392,
+   1.05,
+   1.07
+  ],
+  [
+   25.433,
+   1.0,
+   1.03
+  ],
+  [
+   27.179,
+   1.11,
+   1.13
+  ],
+  [
+   28.925,
+   1.05,
+   1.07
+  ],
+  [
+   29.325,
+   1.0,
+   1.03
+  ],
+  [
+   31.375,
+   1.11,
+   1.13
+  ],
+  [
+   32.833,
+   1.05,
+   1.07
+  ],
+  [
+   35.625,
+   1.0,
+   1.03
+  ]
+ ],
+ "zoom_origin": [
+  0.5,
+  0.4
+ ],
+ "energy": {
+  "cut_flash": 0.12,
+  "punch": 0.07
+ },
+ "reel": "BM09_BH01_BC01_iamprafz",
+ "source": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/real/src_real.mp4",
+ "segments": [
+  [
+   27.71,
+   31.75
+  ],
+  [
+   52.28,
+   53.58
+  ],
+  [
+   58.7,
+   60.53
+  ],
+  [
+   65.13,
+   66.77
+  ],
+  [
+   71.15,
+   73.15
+  ],
+  [
+   73.5,
+   74.13
+  ],
+  [
+   90.3,
+   92.0
+  ],
+  [
+   102.77,
+   103.43
+  ],
+  [
+   106.45,
+   109.58
+  ],
+  [
+   114.26,
+   117.04
+  ],
+  [
+   134.3,
+   137.34
+  ],
+  [
+   139.33,
+   140.03
+  ],
+  [
+   142.49,
+   143.59
+  ],
+  [
+   144.69,
+   145.62
+  ],
+  [
+   145.96,
+   149.75
+  ],
+  [
+   168.78,
+   170.03
+  ],
+  [
+   170.95,
+   175.14
+  ],
+  [
+   194.93,
+   195.41
+  ],
+  [
+   196.19,
+   198.65
+  ],
+  [
+   200.13,
+   201.88
+  ],
+  [
+   202.35,
+   205.7
+  ],
+  [
+   205.7,
+   207.0
+  ]
+ ],
+ "captions": [
+  {
+   "from": 27.71,
+   "to": 31.75,
+   "text": "Aap kuch aur bolte ho, HR kuch aur sunta hai."
+  },
+  {
+   "from": 52.28,
+   "to": 53.58,
+   "text": "HR poochta hai,"
+  },
+  {
+   "from": 58.7,
+   "to": 60.53,
+   "text": "Aapka koi sawaal hai humse?"
+  },
+  {
+   "from": 65.13,
+   "to": 66.77,
+   "text": "Aur candidate bolta hai,"
+  },
+  {
+   "from": 71.15,
+   "to": 74.13,
+   "text": "Nahi ma'am, sab clear hai. Thank you."
+  },
+  {
+   "from": 90.3,
+   "to": 92.0,
+   "text": "Poora interview accha gaya."
+  },
+  {
+   "from": 102.77,
+   "to": 109.58,
+   "text": "Lekin is line pe interviewer sunta hai:"
+  },
+  {
+   "from": 114.26,
+   "to": 117.04,
+   "text": "Candidate interested nahi hai."
+  },
+  {
+   "from": 134.3,
+   "to": 137.34,
+   "text": "Agar aap candidate ho, aapko yeh poochna chahiye:"
+  },
+  {
+   "from": 139.33,
+   "to": 143.59,
+   "text": "Haan sir, question hai mera."
+  },
+  {
+   "from": 144.69,
+   "to": 149.75,
+   "text": "Is role mein pehle teen mahine mein, accha kaam kaisa dikhega?"
+  },
+  {
+   "from": 168.78,
+   "to": 175.14,
+   "text": "Ek sawaal, aur iss ek sawaal se candidate colleague ban jaata hai."
+  },
+  {
+   "from": 194.93,
+   "to": 198.65,
+   "text": "Is question ka aap kya jawab doge?"
+  },
+  {
+   "from": 200.13,
+   "to": 205.7,
+   "text": "Aapka jawab comment karo, main bataunga recruiter kya sochta hai."
+  }
+ ],
+ "cover_text": "IS 1 LINE SE *OFFER* GAYA",
+ "elements": [
+  {
+   "type": "cover_card",
+   "text": "IS 1 LINE SE *OFFER* GAYA",
+   "from": 27.61,
+   "to": 30.83,
+   "y": 205
+  },
+  {
+   "type": "keyword",
+   "small": "aap kuch aur bolte ho",
+   "big": "HR SUNTA HAI",
+   "at": 29.97,
+   "dur": 1.6,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "skit_label",
+   "text": "HR",
+   "from": 52.34,
+   "to": 60.43,
+   "y": 1250
+  },
+  {
+   "type": "keyword",
+   "small": "interview ka last minute",
+   "big": "KOI SAWAAL?",
+   "at": 58.96,
+   "dur": 1.5,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "skit_label",
+   "text": "Candidate",
+   "from": 65.19,
+   "to": 74.03,
+   "y": 1250
+  },
+  {
+   "type": "keyword",
+   "small": "nahi ma'am",
+   "big": "SAB CLEAR",
+   "at": 72.00999999999999,
+   "dur": 1.2,
+   "y": 1330,
+   "size": 110,
+   "color": "white"
+  },
+  {
+   "type": "stamp",
+   "text": "Yahin gaya offer",
+   "from": 73.6,
+   "to": 74.2,
+   "y": 700,
+   "size": 84,
+   "plate": true
+  },
+  {
+   "type": "header",
+   "y": 110,
+   "items": [
+    {
+     "num": "#1",
+     "text": "Galti",
+     "from": 90.36,
+     "to": 116.94
+    },
+    {
+     "num": "#2",
+     "text": "Sahi sawaal",
+     "from": 134.36,
+     "to": 149.65
+    }
+   ]
+  },
+  {
+   "type": "keyword",
+   "small": "poora interview",
+   "big": "ACCHA GAYA",
+   "at": 90.66,
+   "dur": 1.1,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow",
+   "plate": true
+  },
+  {
+   "type": "keyword",
+   "small": "lekin is line pe",
+   "big": "INTERVIEWER",
+   "at": 106.83,
+   "dur": 1.6,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow",
+   "plate": true
+  },
+  {
+   "type": "keyword",
+   "small": "candidate",
+   "big": "INTEREST NAHI",
+   "at": 114.32,
+   "dur": 2.2,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "keyword",
+   "small": "aapko yeh",
+   "big": "POOCHNA HAI",
+   "at": 135.76000000000002,
+   "dur": 1.4,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "skit_label",
+   "text": "Candidate",
+   "from": 139.39,
+   "to": 143.49,
+   "y": 1250
+  },
+  {
+   "type": "keyword",
+   "small": "haan sir",
+   "big": "QUESTION HAI",
+   "at": 139.98999999999998,
+   "dur": 1.3,
+   "y": 1330,
+   "size": 110,
+   "color": "white"
+  },
+  {
+   "type": "typing_box",
+   "label": "Aap",
+   "text": "Pehle 3 mahine mein accha kaam kaisa dikhega?",
+   "size": 38,
+   "w": 1040,
+   "from": 144.75,
+   "to": 150.25,
+   "type_dur": 3.0,
+   "y": 270
+  },
+  {
+   "type": "keyword",
+   "small": "pehle",
+   "big": "3 MAHINE",
+   "at": 146.0,
+   "dur": 1.3,
+   "y": 1330,
+   "size": 130,
+   "color": "white"
+  },
+  {
+   "type": "keyword",
+   "small": "pehle teen mahine mein",
+   "big": "ACCHA KAAM?",
+   "at": 147.75,
+   "dur": 1.6,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "build_card",
+   "title": "Ek sahi sawaal",
+   "icon": "?",
+   "from": 168.84,
+   "to": 173.6,
+   "y": 200,
+   "chips": [
+    {
+     "text": "Interest dikhta hai",
+     "at": 169.44
+    },
+    {
+     "text": "Soch dikhti hai",
+     "at": 171.6
+    }
+   ],
+   "badge": {
+    "text": "Sahi",
+    "at": 172.6
+   }
+  },
+  {
+   "type": "keyword",
+   "small": "candidate se",
+   "big": "COLLEAGUE",
+   "at": 172.84,
+   "dur": 1.6,
+   "y": 1330,
+   "size": 120,
+   "color": "yellow",
+   "plate": true
+  },
+  {
+   "type": "keyword",
+   "small": "is question ka",
+   "big": "AAPKA JAWAB?",
+   "at": 196.19,
+   "dur": 1.6,
+   "y": 1330,
+   "size": 110,
+   "color": "yellow"
+  },
+  {
+   "type": "comment_keyword",
+   "keyword": "JAWAB",
+   "from": 200.39,
+   "y": 1300
+  }
+ ],
+ "effects": [
+  {
+   "type": "glitch",
+   "at": 90.31,
+   "dur": 0.35
+  },
+  {
+   "type": "glitch",
+   "at": 134.31,
+   "dur": 0.3
+  }
+ ],
+ "stickers": [
+  {
+   "kind": "cross",
+   "from": 71.21,
+   "to": 73.5,
+   "x": 930,
+   "y": 1080
+  },
+  {
+   "kind": "check",
+   "from": 144.75,
+   "to": 147.85,
+   "x": 930,
+   "y": 1080
+  }
+ ],
+ "save": {
+  "at": 205.75,
+  "text": "Save & Share",
+  "share_icon": true,
+  "handle": "@iamprafz",
+  "y": 1580
+ },
+ "broll": [
+  {
+   "start": 52.28,
+   "end": 53.58,
+   "clip": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/hr_asks.mp4"
+  },
+  {
+   "start": 65.13,
+   "end": 66.77,
+   "clip": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/cand_answers.mp4"
+  },
+  {
+   "start": 90.46,
+   "end": 92.0,
+   "clip": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/interview.mp4"
+  },
+  {
+   "start": 107.76,
+   "end": 109.58,
+   "clip": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/hr_listens.mp4"
+  },
+  {
+   "start": 173.69,
+   "end": 175.14,
+   "clip": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/team.mp4"
+  }
+ ],
+ "bigwords": [],
+ "punches": [
+  114.36999999999999,
+  172.84
+ ],
+ "shakes": [
+  114.36999999999999
+ ],
+ "sfx": [
+  [
+   "whoosh",
+   27.77
+  ],
+  [
+   "pop",
+   29.97
+  ],
+  [
+   "swish",
+   52.34
+  ],
+  [
+   "pop",
+   58.96
+  ],
+  [
+   "swish",
+   65.19
+  ],
+  [
+   "pop",
+   72.00999999999999
+  ],
+  [
+   "whoosh",
+   73.6
+  ],
+  [
+   "swish",
+   90.36
+  ],
+  [
+   "pop",
+   106.83
+  ],
+  [
+   "swish",
+   107.76
+  ],
+  [
+   "pop",
+   114.32
+  ],
+  [
+   "swish",
+   134.36
+  ],
+  [
+   "pop",
+   135.76000000000002
+  ],
+  [
+   "pop",
+   139.98999999999998
+  ],
+  [
+   "chime",
+   144.75
+  ],
+  [
+   "whoosh",
+   146.0
+  ],
+  [
+   "pop",
+   147.75
+  ],
+  [
+   "tick",
+   144.95
+  ],
+  [
+   "chime",
+   168.84
+  ],
+  [
+   "pop",
+   172.84
+  ],
+  [
+   "swish",
+   173.69
+  ],
+  [
+   "pop",
+   196.19
+  ],
+  [
+   "chime",
+   200.39
+  ],
+  [
+   "chime",
+   205.75
+  ]
+ ],
+ "music": true,
+ "music_file": "D:/Prafulla Goal/Career Reels/Music/Monkeys20Monkeys.mp3",
+ "music_start": 41.1,
+ "style_codes": [
+  "H2",
+  "C5",
+  "L1",
+  "M1",
+  "P6",
+  "B9",
+  "B10",
+  "B11",
+  "E1",
+  "E2",
+  "M3",
+  "S1",
+  "S2",
+  "G1",
+  "A1",
+  "X4",
+  "P5",
+  "R1",
+  "K5",
+  "K6"
+ ],
+ "approvals": {
+  "gate1": "6 Dec 2026: no background change; only the approved style sheet; every angle about 3 s; more colour, motion graphics, SFX, VFX; cut every retake",
+  "gate2": "2026-12-06 auto (30-Day System)"
+ }
+}

@@ -4,6 +4,8 @@ Every rendered reel gets a row here, pushed to GitHub right after the render (SO
 
 | Date | Reel | Handle | Base + extra styles | Background | Status | Spec |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-06 | BM09_BH01_BC01_iamprafz | @iamprafz | H2 C5 L1 M1 P6 B9 B10 B11 E1 E2 M3 S1 S2 G1 A1 X4 P5 R1 K5 K6 | Real room | Rendered (TRI Reel Studio) | `D:\Prafulla Goal\tri-reel-studio\jobs\20261205-192428-15bc\spec.json` |
+| 2026-12-06 | BM10_BH02_BC01_iamprafz | @iamprafz | H6 C5 L1 P6 B6 B9 B10 B11 E1 M3 S1 S2 G1 A1 B5 R1 L2 K1 K2 M1 X3 | Navy studio + ink | Rendered (TRI Reel Studio) | `D:\Prafulla Goal\tri-reel-studio\jobs\20261205-192643-c976\spec.json` |
 | 2026-12-03 | V16_Three_Notice_Period_Options_YT | @iamprafz | Energy v3 + H1, H2, X4, M1, B8, K5, L4 | Navy studio + stripes pop-outs | Delivered | `specs/V16_Three_Notice_Period_Options_YT_spec.json` |
 | 2026-12-03 | V16_Three_Notice_Period_Options_IG | @iamprafz | Energy v3 + H1, H2, X4, M1, B8, K5, E2 | Navy studio + stripes pop-outs | Delivered | `specs/V16_Three_Notice_Period_Options_IG_spec.json` |
 | 2026-12-03 | V15_Line_That_Costs_Shortlist_YT | @iamprafz | Energy v3 + K2, K1, X2, B2, B5, B1 | Navy studio + stripes pop-outs | Delivered | `specs/V15_Line_That_Costs_Shortlist_YT_spec.json` |

@@ -96,9 +96,14 @@ def main():
     cam = spec.get("layout") == "webcam"
     bg_img = str((spec.get("bg_replace") or {}).get("image", "")).replace("\\", "/")
     stripes_bg = cam and bg_img.endswith("bg_stripes.png")
-    rule("hook_pop", (bool(pops) and pops[0]["from"] <= first_cap + 1.0) or stripes_bg,
+    # 6 Dec 2026, Prafulla: "the background change is making me look odd ... remove completely".
+    # "bg_change": false = real room only: no pop-out (H6) and no big word behind you (B6), both need a cut-out.
+    no_bg = spec.get("bg_change") is False
+    rule("no_bg_clean", not no_bg or (not pops and not spec.get("bg_replace") and not spec.get("bigwords")),
+         "bg_change false: no pop_bg, bg_replace or bigwords (they cut you out of the room)", spec)
+    rule("hook_pop", no_bg or (bool(pops) and pops[0]["from"] <= first_cap + 1.0) or stripes_bg,
          "H6: pop_bg must cover the hook (first spoken line)", spec)
-    rule("cta_pop", len(pops) >= 2 and pops[-1]["to"] >= last_cap - 1.5 or (cam and pops and pops[-1]["to"] >= last_cap - 1.5),
+    rule("cta_pop", no_bg or len(pops) >= 2 and pops[-1]["to"] >= last_cap - 1.5 or (cam and pops and pops[-1]["to"] >= last_cap - 1.5),
          "H6: pop_bg must cover the CTA (last spoken line)", spec)
     if spec.get("bg_replace") and not cam:
         rule("navy_ink", all(p.get("pattern") == "ink" for p in pops),
@@ -168,7 +173,7 @@ def main():
     rule("style_codes", bool(codes), "spec needs \"style_codes\": [...] (every code named in Gate 1, from the TRI Reel Style Guide)", spec)
     base = ["H6", "C5", "L1", "P6", "B6", "B9", "B10", "B11", "E1", "M3", "S1", "S2", "G1", "A1"]
     if codes:
-        missing = [c for c in base if c not in codes]
+        missing = [c for c in base if c not in codes and not (no_bg and c in ("H6", "B6"))]
         rule("energy_v3_base", not missing, f"Energy v3 base codes missing from style_codes: {missing}", spec)
         for c in codes:
             rule(f"style_{c}", status.get(c) == "Proven",
