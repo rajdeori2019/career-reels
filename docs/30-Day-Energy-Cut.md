@@ -10,11 +10,11 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 2. **Only Proven styles from the TRI Reel Style Guide**, inside the guide's limits: one camera shake, one showpiece (X4 glitch may be used at each section turn), max 2 clip-art, max 2 punch-ins, and the Energy v3 colour grade as it is.
 3. **Cut every retake, repeat, false start and long pause.** Decide like a real editor; keep the last good take.
 4. **High energy:** a new camera angle at least every 2.8 s, a graphic on almost every line, stock cutaways, transitions and SFX.
-5. **Thumbnail in the start, and a strong cover** (from the thumbnail playbook, approved look on BM09): a text stack of at most 4 short boxes, each <= 8 words:
-   credential pill ("RECRUITER · 13+ YEARS"), optional dark context line ("INTERVIEW KI LAST LINE"), **the mistake quote on yellow with a red X** ("SAB CLEAR HAI"), **the result on red** ("= OFFER GAYA").
-   - Opening 2.6 s of the reel (`cover_stack`): pill + quote above his head, result box on his chest, live video, his face clear.
-   - Cover / YouTube / LinkedIn thumbnail (`variants.stack_cover`): same boxes stacked above his head, sharp frame with a direct gaze (no blur, no shouting face), real room, everything inside the 3:4 grid crop (y 240-1680).
-   - One yellow and one red accent only. Heavy sans (Poppins ExtraBold), no outlines or gradients.
+5. **Thumbnail = a curiosity hook, learned from the TPH sheet** (Prafulla, 6 Dec 2026: "the hook thumbnail text should be strong ... hook and hold people with lots of curiosity. learn from TPH sheet ok hooks").
+   - Write 3-5 thumbnail hooks for the reel and score each with TPH `check_hook_history`. **Use only OK or STRONG** (BM09: "'Nahi sir, sab clear' vs 1 sawaal. Final round me kaunsi line chalti hai?" = Head To Head, 71.5 STRONG; "SAB CLEAR HAI = OFFER GAYA" scored WEAK).
+   - What scores: a number or a "vs", the exact quoted line, a specific moment (final round, screening, last 10 seconds), 9-12 words, and a question the video answers. Never give the answer on the thumbnail.
+   - Layout (`tools/cover_stack.py`, one module for the opening and the cover): credential pill + dark context line + Head-To-Head row (wrong in red with X, right in yellow with tick) or one mistake quote + **High-Contrast Question Box** (black, yellow text: the open loop; best first frame on the account, brain L2). Max 8 words per box.
+   - Opening 2.6 s: pill + vs row above his head, question box on his chest, live video. Cover / YouTube / LinkedIn: the full stack above a sharp, direct-gaze frame, inside the 3:4 grid crop.
 6. **No text on his face.** Big words and captions sit on his chest. Cards and headers sit above his head.
 7. **He approves the finished reel in Review before anything is scheduled.** Nothing posts on its own.
 
@@ -39,7 +39,7 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 
 | Moment | Style | How BM09 did it |
 |---|---|---|
-| First 2.6 s | Thumbnail stack (`cover_stack`) | "RECRUITER · 13+ YEARS" + "SAB CLEAR HAI" (yellow, red X) above the head, "= OFFER GAYA" (red) on the chest |
+| First 2.6 s | Thumbnail stack (`cover_stack`) | "RECRUITER · 13+ YEARS" + "“NAHI SIR” vs 1 SAWAAL" above the head, "WOH 1 SAWAAL KYA HAI?" question box on the chest |
 | Every cut + every 2.8 s | L1 / M1 angle change | wide 1.00 -> close 1.11 -> medium 1.05, centred on the face (`zoom_origin` [0.5, 0.4]), small white flash on cuts (`cut_flash` 0.12) |
 | Almost every line | B9 keyword slam | small lead-in + BIG word on the chest (y 1330), yellow or white, plate on B-roll |
 | Skit roles | H2 labels | HR / CANDIDATE yellow labels |

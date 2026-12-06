@@ -613,47 +613,25 @@ class ShopButton:         # E4 button springs in, cursor taps, ripple, shine, pu
             d.polygon([(cx + x, cy + yy) for x, yy in pts], fill=WHITE, outline=INK, width=4)
 
 
-class CoverStack:         # opening thumbnail (approved look, 6 Dec 2026): credential pill + quote box with red X + red result box
-    """{"type": "cover_stack", "badge": "RECRUITER · 13+ YEARS", "quote": "\u201cSAB CLEAR HAI\u201d", "result": "= OFFER GAYA",
-        "from": 0, "to": 2.6, "y": 120, "result_y": 1330}
-    Badge + quote sit above the head, the result box on the chest (never over the face). Same design as the cover image."""
-    YEL, RED_ = (255, 214, 0, 255), (229, 57, 53, 255)
+class CoverStack:         # opening thumbnail (approved 6 Dec 2026): pill + Head-To-Head row / quote above the head, question box on the chest
+    """{"type": "cover_stack", "badge": "...", "vs": ["\u201cNAHI SIR\u201d", "1 SAWAAL"], "result": "WOH 1 SAWAAL KYA HAI?",
+        "from": 0, "to": 2.6, "y": 95, "result_y": 1330}   (or "quote" instead of "vs"; see tools/cover_stack.py)"""
     def __init__(self, s):
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).parent)); import cover_stack as cs
         self.s = s
-        self.top = self._top(); self.res = self._box(s.get("result", ""), font(92), WHITE, self.RED_, 38, 14) if s.get("result") else None
-    def _box(self, text, f, fg, bg, padx=34, pady=18, rot=0):
-        d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1))); b = d0.textbbox((0, 0), text, font=f)
-        w, h = b[2] - b[0] + 2 * padx, b[3] - b[1] + 2 * pady
-        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=20, fill=bg); d.text((padx - b[0], pady - b[1]), text, font=f, fill=fg)
-        return im.rotate(rot, expand=True, resample=Image.BICUBIC) if rot else im
-    def _top(self):
-        s = self.s; parts = []
-        if s.get("badge"): parts.append(self._box(s["badge"], font(34, "semi"), INK, WHITE, 24, 10))
-        if s.get("quote"):
-            q = self._box(s["quote"], font(s.get("size", 100)), INK, self.YEL, 40, 18, rot=-2)
-            r = 54; xb = Image.new("RGBA", (2 * r + 8, 2 * r + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(xb); c0 = r + 4
-            d.ellipse([4, 4, 2 * r + 4, 2 * r + 4], fill=self.RED_, outline=WHITE, width=8); k = r * 0.42
-            d.line([(c0 - k, c0 - k), (c0 + k, c0 + k)], fill=WHITE, width=12); d.line([(c0 - k, c0 + k), (c0 + k, c0 - k)], fill=WHITE, width=12)
-            qq = Image.new("RGBA", (q.width + xb.width // 2, q.height + xb.height // 2), (0, 0, 0, 0))
-            qq.alpha_composite(q, (0, xb.height // 2 - 10)); qq.alpha_composite(xb, (q.width - xb.width // 2 - 10, 0)); parts.append(qq)
-        if not parts: return None
-        gap = 22; w = max(p.width for p in parts); h = sum(p.height for p in parts) + gap * (len(parts) - 1)
-        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); y = 0
-        for p in parts:
-            im.alpha_composite(p, ((w - p.width) // 2, y)); y += p.height + gap
-        return fit(im, 1040)
+        self.top = cs.stack(s, 1040, with_top=False, with_result=False)
+        self.res = cs.fit_w(cs.result_box(s), 1040) if s.get("result") else None
     def draw(self, c, t):
         s = self.s; a, b = s.get("from", 0), s.get("to", 2.6)
         if not (a <= t <= b + 0.25): return
         out = 1 - ease_io((t - b) / 0.25) if t > b else 1
         if self.top is not None:
             k = back_out((t - a) / 0.3) if a > 0 else 1
-            place(c, self.top, W / 2, s.get("y", 120) + self.top.height / 2, scale=0.9 + 0.1 * k, alpha=out)
+            place(c, self.top, W / 2, s.get("y", 95) + self.top.height / 2, scale=0.9 + 0.1 * k, alpha=out)
         if self.res is not None:
-            k2 = back_out((t - a - 0.15) / 0.3) if t >= a + 0.15 or a == 0 else 0
-            place(c, self.res, W / 2, s.get("result_y", 1330), scale=0.85 + 0.15 * k2, alpha=out * (1 if a == 0 else clamp((t - a) / 0.1)))
-
+            k2 = back_out((t - a - 0.15) / 0.3) if (a == 0 or t >= a + 0.15) else 0
+            place(c, self.res, W / 2, s.get("result_y", 1330), scale=0.85 + 0.15 * k2, alpha=out)
 
 # ======================= registry =======================
 ELEMENTS = {

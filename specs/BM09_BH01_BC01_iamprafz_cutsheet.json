@@ -5,9 +5,13 @@
  "handle": "@iamprafz",
  "cover": {
   "badge": "RECRUITER · 13+ YEARS",
-  "top": "INTERVIEW KI LAST LINE",
-  "quote": "“SAB CLEAR HAI”",
-  "result": "= OFFER GAYA"
+  "top": "FINAL ROUND KI LAST LINE",
+  "vs": [
+   "“NAHI SIR”",
+   "1 SAWAAL"
+  ],
+  "result": "WOH 1 SAWAAL KYA HAI?",
+  "result_style": "question"
  },
  "music_file": "D:/Prafulla Goal/Career Reels/Music/Monkeys20Monkeys.mp3",
  "music_start": 41.1,
@@ -401,5 +405,11 @@
  "punch_lines": [
   7,
   11
- ]
+ ],
+ "cover_hook": {
+  "text": "'Nahi sir, sab clear' vs 1 sawaal. Final round me kaunsi line chalti hai?",
+  "formula": "17. Head To Head",
+  "hookscore": 71.5,
+  "verdict": "STRONG"
+ }
 }

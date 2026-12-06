@@ -328,13 +328,17 @@
    "text": "Aapka jawab comment karo, main bataunga recruiter kya sochta hai."
   }
  ],
- "cover_text": "IS 1 LINE SE *OFFER* GAYA",
+ "cover_text": "“NAHI SIR” VS 1 SAWAAL. WOH 1 SAWAAL KYA HAI?",
  "elements": [
   {
    "type": "cover_stack",
    "badge": "RECRUITER · 13+ YEARS",
-   "quote": "“SAB CLEAR HAI”",
-   "result": "= OFFER GAYA",
+   "vs": [
+    "“NAHI SIR”",
+    "1 SAWAAL"
+   ],
+   "result": "WOH 1 SAWAAL KYA HAI?",
+   "result_style": "question",
    "from": 27.61,
    "to": 30.83,
    "y": 95,
@@ -750,8 +754,12 @@
  },
  "cover": {
   "badge": "RECRUITER · 13+ YEARS",
-  "top": "INTERVIEW KI LAST LINE",
-  "quote": "“SAB CLEAR HAI”",
-  "result": "= OFFER GAYA"
+  "top": "FINAL ROUND KI LAST LINE",
+  "vs": [
+   "“NAHI SIR”",
+   "1 SAWAAL"
+  ],
+  "result": "WOH 1 SAWAAL KYA HAI?",
+  "result_style": "question"
  }
 }
