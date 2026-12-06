@@ -4,14 +4,13 @@
  "speed": 1.2,
  "handle": "@iamprafz",
  "cover": {
-  "badge": "RECRUITER · 13+ YEARS",
-  "top": "FINAL ROUND KI LAST LINE",
   "vs": [
    "“NAHI SIR”",
    "1 SAWAAL"
   ],
-  "result": "WOH 1 SAWAAL KYA HAI?",
-  "result_style": "question"
+  "result": "KAUNSA SAWAAL?",
+  "result_style": "question",
+  "size": 1.35
  },
  "music_file": "D:/Prafulla Goal/Career Reels/Music/Monkeys20Monkeys.mp3",
  "music_start": 41.1,
@@ -407,9 +406,10 @@
   11
  ],
  "cover_hook": {
-  "text": "'Nahi sir, sab clear' vs 1 sawaal. Final round me kaunsi line chalti hai?",
+  "text": "'Nahi sir' vs 1 sawaal. Kaunsa sawaal?",
   "formula": "17. Head To Head",
-  "hookscore": 71.5,
-  "verdict": "STRONG"
+  "hookscore": 62.6,
+  "verdict": "OK",
+  "words_on_thumbnail": 7
  }
 }

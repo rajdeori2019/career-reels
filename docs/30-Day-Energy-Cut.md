@@ -13,7 +13,8 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 5. **Thumbnail = a curiosity hook, learned from the TPH sheet** (Prafulla, 6 Dec 2026: "the hook thumbnail text should be strong ... hook and hold people with lots of curiosity. learn from TPH sheet ok hooks").
    - Write 3-5 thumbnail hooks for the reel and score each with TPH `check_hook_history`. **Use only OK or STRONG** (BM09: "'Nahi sir, sab clear' vs 1 sawaal. Final round me kaunsi line chalti hai?" = Head To Head, 71.5 STRONG; "SAB CLEAR HAI = OFFER GAYA" scored WEAK).
    - What scores: a number or a "vs", the exact quoted line, a specific moment (final round, screening, last 10 seconds), 9-12 words, and a question the video answers. Never give the answer on the thumbnail.
-   - Layout (`tools/cover_stack.py`, one module for the opening and the cover): credential pill + dark context line + Head-To-Head row (wrong in red with X, right in yellow with tick) or one mistake quote + **High-Contrast Question Box** (black, yellow text: the open loop; best first frame on the account, brain L2). Max 8 words per box.
+   - **Max 6-7 words on the whole thumbnail** (Prafulla, 6 Dec 2026: "Too much text ... less than 6 to 7 words only"). BM09: **"NAHI SIR" ❌ vs 1 SAWAAL ✅ / KAUNSA SAWAAL?** (7 words, Head To Head, OK in TPH). No credential pill or context line when they push past 7 words.
+   - Layout (`tools/cover_stack.py`, one module for the opening and the cover): Head-To-Head row (wrong in red with X, right in yellow with tick) or one mistake quote + **High-Contrast Question Box** (black, yellow text: the open loop; best first frame on the account, brain L2). Big type (`"size": 1.35`), face larger when there are fewer words.
    - Opening 2.6 s: pill + vs row above his head, question box on his chest, live video. Cover / YouTube / LinkedIn: the full stack above a sharp, direct-gaze frame, inside the 3:4 grid crop.
 6. **No text on his face.** Big words and captions sit on his chest. Cards and headers sit above his head.
 7. **He approves the finished reel in Review before anything is scheduled.** Nothing posts on its own.
@@ -39,7 +40,7 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 
 | Moment | Style | How BM09 did it |
 |---|---|---|
-| First 2.6 s | Thumbnail stack (`cover_stack`) | "RECRUITER · 13+ YEARS" + "“NAHI SIR” vs 1 SAWAAL" above the head, "WOH 1 SAWAAL KYA HAI?" question box on the chest |
+| First 2.6 s | Thumbnail stack (`cover_stack`) | "“NAHI SIR” vs 1 SAWAAL" above the head, "KAUNSA SAWAAL?" question box on the chest (7 words) |
 | Every cut + every 2.8 s | L1 / M1 angle change | wide 1.00 -> close 1.11 -> medium 1.05, centred on the face (`zoom_origin` [0.5, 0.4]), small white flash on cuts (`cut_flash` 0.12) |
 | Almost every line | B9 keyword slam | small lead-in + BIG word on the chest (y 1330), yellow or white, plate on B-roll |
 | Skit roles | H2 labels | HR / CANDIDATE yellow labels |

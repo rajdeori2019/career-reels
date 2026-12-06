@@ -621,7 +621,7 @@ class CoverStack:         # opening thumbnail (approved 6 Dec 2026): pill + Head
         _sys.path.insert(0, str(Path(__file__).parent)); import cover_stack as cs
         self.s = s
         self.top = cs.stack(s, 1040, with_top=False, with_result=False)
-        self.res = cs.fit_w(cs.result_box(s), 1040) if s.get("result") else None
+        self.res = cs.fit_w(cs.result_box(s, s.get("size", 1.0)), 1040) if s.get("result") else None
     def draw(self, c, t):
         s = self.s; a, b = s.get("from", 0), s.get("to", 2.6)
         if not (a <= t <= b + 0.25): return

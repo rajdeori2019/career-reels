@@ -11,8 +11,11 @@ cover = {
   "vs":     ["“NAHI SIR”", "1 SAWAAL"],    # Head To Head row: left = wrong (red, X), right = right (green, tick)
   "quote":  "“SAB CLEAR HAI”",             # or a single mistake quote (yellow, red X) instead of "vs"
   "result": "WOH 1 SAWAAL KYA HAI?",                 # the open loop: question box (black, yellow text) ...
-  "result_style": "question"                         # ... or "red" (white on red) for a stakes line
+  "result_style": "question",                        # ... or "red" (white on red) for a stakes line
+  "size": 1.3                                        # bigger boxes when there are fewer words
 }
+RULE (Prafulla, 6 Dec 2026): max 6-7 words on the whole thumbnail. Pill and context line are optional extras; leave
+them out when they push past 7 words.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -62,7 +65,7 @@ def fit_w(im, w):
 
 def stack(cover, width=1040, with_top=True, with_result=True, scale=1.0):
     """Upper part (pill, context line, vs-row or quote, and the result unless drawn separately) as one RGBA image."""
-    s = scale; parts = []
+    s = scale * cover.get("size", 1.0); parts = []
     if cover.get("badge"):
         parts.append(box(cover["badge"], font(int(34 * s), False), INK, WHT, int(24 * s), int(10 * s)))
     if with_top and cover.get("top"):
@@ -98,12 +101,14 @@ def result_box(cover, s=1.0):
     return box(cover["result"], font(int(80 * s)), YEL, (12, 12, 12, 245), int(36 * s), int(18 * s), border=YEL)
 
 
-def cover_image(img, cover, out, face_scale=0.85, put_head=None):
+def cover_image(img, cover, out, face_scale=None, put_head=None):
     """Cover / thumbnail: real frame (no cut-out), stack above the head, everything inside the 3:4 grid crop."""
     import numpy as np
     W, H = 1080, 1920
-    c = Image.new("RGBA", (W, H), (8, 8, 10, 255))
-    st = stack(cover, 1040)
+    if face_scale is None:   # fewer words -> more room for the face
+        face_scale = 0.85 if (cover.get("badge") or cover.get("top")) else 1.0
+    c = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    st = stack(cover, 1040, scale=1.0)
     top_y = 270
     head_at = put_head or (top_y + (st.height if st else 0) + 40)
     fr = img.convert("RGBA").resize((W, int(W * img.height / img.width)))

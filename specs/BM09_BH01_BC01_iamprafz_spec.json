@@ -328,20 +328,20 @@
    "text": "Aapka jawab comment karo, main bataunga recruiter kya sochta hai."
   }
  ],
- "cover_text": "“NAHI SIR” VS 1 SAWAAL. WOH 1 SAWAAL KYA HAI?",
+ "cover_text": "“NAHI SIR” VS 1 SAWAAL. KAUNSA SAWAAL?",
  "elements": [
   {
    "type": "cover_stack",
-   "badge": "RECRUITER · 13+ YEARS",
    "vs": [
     "“NAHI SIR”",
     "1 SAWAAL"
    ],
-   "result": "WOH 1 SAWAAL KYA HAI?",
+   "result": "KAUNSA SAWAAL?",
    "result_style": "question",
+   "size": 1.35,
    "from": 27.61,
    "to": 30.83,
-   "y": 95,
+   "y": 110,
    "result_y": 1330
   },
   {
@@ -753,13 +753,12 @@
   "gate2": "2026-12-06 auto (30-Day System)"
  },
  "cover": {
-  "badge": "RECRUITER · 13+ YEARS",
-  "top": "FINAL ROUND KI LAST LINE",
   "vs": [
    "“NAHI SIR”",
    "1 SAWAAL"
   ],
-  "result": "WOH 1 SAWAAL KYA HAI?",
-  "result_style": "question"
+  "result": "KAUNSA SAWAAL?",
+  "result_style": "question",
+  "size": 1.35
  }
 }

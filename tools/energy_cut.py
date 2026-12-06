@@ -11,9 +11,8 @@ Two steps:
 Cut sheet (times in SOURCE seconds; islands = stretches of speech to KEEP, picked with retake_ear.py + transcript):
 {
  "reel": "BM09_BH01_BC01_iamprafz", "source": ".../src_real.mp4", "speed": 1.2, "handle": "@iamprafz",
- "cover": {"badge": "RECRUITER · 13+ YEARS", "top": "FINAL ROUND KI LAST LINE",     # thumbnail: opening 2.6 s + cover image
-           "vs": ["\u201cNAHI SIR\u201d", "1 SAWAAL"],                                 # Head To Head (or "quote": one mistake line)
-           "result": "WOH 1 SAWAAL KYA HAI?", "result_style": "question"},             # open loop; first keyword slam at >= 3 s
+ "cover": {"vs": ["\u201cNAHI SIR\u201d", "1 SAWAAL"],                             # thumbnail: opening 2.6 s + cover image
+           "result": "KAUNSA SAWAAL?", "result_style": "question", "size": 1.35},       # MAX 7 WORDS in total; open loop
  # Cover text rule: build it from a TPH hook that scores OK/STRONG (check_hook_history), never give the answer away.
  "music_file": ".../Music/x.mp3", "music_start": 41.1,
  "lines": [ {"islands": [[27.77, 28.04], [28.46, 29.66]], "text": "Aap kuch aur bolte ho, ...",
@@ -100,8 +99,8 @@ def build(cs):
     els, sfx, broll, stickers = [], [["whoosh", L[0][0]]], [], []
     cov = cs.get("cover")
     if isinstance(cov, dict):        # approved thumbnail opening: credential pill + quote with red X above the head, result on the chest
-        els.append({"type": "cover_stack", **{k: cov[k] for k in ("badge", "vs", "quote", "result", "result_style") if k in cov},
-                    "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 95, "result_y": 1330})
+        els.append({"type": "cover_stack", **{k: cov[k] for k in ("badge", "vs", "quote", "result", "result_style", "size") if k in cov},
+                    "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 110, "result_y": 1330})
     elif cov:
         els.append({"type": "cover_card", "text": cov, "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 205})
     for i, ln in enumerate(lines):
