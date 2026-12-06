@@ -964,6 +964,12 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
                 x = np.asarray(Image.fromarray(fr[top:]).resize((540, 960 - y0), Image.BILINEAR), np.float32) / 255.0
                 if x.shape != last_shape:                   # strip height changed (new part / B-roll): RVM memory is size-bound
                     rec, last_shape = [np.zeros((1, 1, 1, 1), np.float32)] * 4, x.shape
+                    # 6 Dec 2026: fresh memory gives a blotchy first second (white blob on the hair in the hook);
+                    # warm it up on this frame first so the opening frames are as clean as the rest
+                    for _ in range(12):
+                        _, _, *rec = sess.run(None, {"src": x.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1],
+                                                     "r3i": rec[2], "r4i": rec[3],
+                                                     "downsample_ratio": np.array([0.375], np.float32)})
                 _, pha, *rec = sess.run(None, {"src": x.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1],
                                                "r3i": rec[2], "r4i": rec[3],
                                                "downsample_ratio": np.array([0.375], np.float32)})
