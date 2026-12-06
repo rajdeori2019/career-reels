@@ -143,6 +143,32 @@ def probe(p):
         return 0, 0, 0.0
 
 
+def green_hint(c):
+    """Stock titles / URLs that say chroma key."""
+    t = " ".join(str(c.get(k, "")) for k in ("url", "title", "tags", "page")).lower()
+    return any(w in t for w in ("green-screen", "green screen", "greenscreen", "chroma", "green background"))
+
+
+def is_green_screen(p, share=0.22):
+    """True when 3 sampled frames are on average >= `share` pure chroma green (g high, r and b low)."""
+    try:
+        import numpy as np
+        _, _, d = probe(p)
+        tot, n = 0.0, 0
+        for f in (0.2, 0.5, 0.8):
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0.0, d * f):.2f}", "-i", str(p), "-frames:v", "1",
+                                  "-vf", "scale=64:64", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                 capture_output=True, timeout=60).stdout
+            if len(raw) < 64 * 64 * 3:
+                continue
+            a = np.frombuffer(raw[:64 * 64 * 3], np.uint8).reshape(-1, 3).astype(np.int16)
+            r, g, b = a[:, 0], a[:, 1], a[:, 2]
+            tot += float(((g > 120) & (g > r * 1.5) & (g > b * 1.5)).mean()); n += 1
+        return n > 0 and tot / n >= share
+    except Exception:
+        return False
+
+
 # ---------- commands ----------
 def cmd_search(shots_file, work, own=None):
     work = Path(work); work.mkdir(parents=True, exist_ok=True)
@@ -202,13 +228,29 @@ def cmd_fetch(work):
     for s in plan:
         if s.get("pick") is None:
             print(f"shot {s['id']}: no pick, skipped"); continue
-        c = s["candidates"][s["pick"]]
-        if c["src"] == "own" or c["src"] == "veo":
-            src = Path(c["file"])
-        else:
-            src = raw / f"{c['src']}_{c['id']}.mp4"
-            if not src.exists():
-                download(c["url"], src)
+        # 6 Dec 2026: stock "green screen" clips (cartoon on a chroma-green wall) slipped in un-keyed.
+        # Try the picks in order and skip any clip whose frames are mostly green.
+        src = None
+        for k in [s["pick"]] + [i for i in range(len(s["candidates"])) if i != s["pick"]]:
+            c = s["candidates"][k]
+            if green_hint(c):
+                continue
+            if c["src"] == "own" or c["src"] == "veo":
+                f = Path(c["file"])
+            else:
+                f = raw / f"{c['src']}_{c['id']}.mp4"
+                if not f.exists():
+                    try:
+                        download(c["url"], f)
+                    except Exception as e:
+                        print(f"shot {s['id']}: download failed ({e}), next candidate"); continue
+            if is_green_screen(f):
+                print(f"shot {s['id']}: {c['src']} #{c['id']} is a green-screen clip, skipped"); continue
+            src, s["pick"] = f, k
+            break
+        if src is None:
+            s["pick"] = None
+            print(f"shot {s['id']}: no usable clip (all green-screen), skipped"); continue
         dest = out / f"shot{s['id']:02d}.mp4"
         conform(src, dest, s["need"], c.get("in"))
         s["clip"] = str(dest)
