@@ -11,7 +11,8 @@ Two steps:
 Cut sheet (times in SOURCE seconds; islands = stretches of speech to KEEP, picked with retake_ear.py + transcript):
 {
  "reel": "BM09_BH01_BC01_iamprafz", "source": ".../src_real.mp4", "speed": 1.2, "handle": "@iamprafz",
- "cover": "IS 1 LINE SE *OFFER* GAYA",                      # opening title = thumbnail text (first 2.6 s)
+ "cover": {"badge": "RECRUITER · 13+ YEARS", "top": "INTERVIEW KI LAST LINE",       # thumbnail: opening 2.6 s + cover image
+           "quote": "\u201cSAB CLEAR HAI\u201d", "result": "= OFFER GAYA"},         # (first keyword slam at >= 3 s)
  "music_file": ".../Music/x.mp3", "music_start": 41.1,
  "lines": [ {"islands": [[27.77, 28.04], [28.46, 29.66]], "text": "Aap kuch aur bolte ho, ...",
              "kw": {"small": "...", "big": "HR SUNTA HAI", "dt": 2.2, "dur": 1.6, "color": "yellow", "plate": false},  # or a list
@@ -95,8 +96,12 @@ def build(cs):
     zoom = [[round(t, 3), *FRAMES[i % 3]] for i, t in enumerate(shots)]
 
     els, sfx, broll, stickers = [], [["whoosh", L[0][0]]], [], []
-    if cs.get("cover"):
-        els.append({"type": "cover_card", "text": cs["cover"], "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 205})
+    cov = cs.get("cover")
+    if isinstance(cov, dict):        # approved thumbnail opening: credential pill + quote with red X above the head, result on the chest
+        els.append({"type": "cover_stack", "badge": cov.get("badge", ""), "quote": cov.get("quote", ""), "result": cov.get("result", ""),
+                    "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 95, "result_y": 1330})
+    elif cov:
+        els.append({"type": "cover_card", "text": cov, "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 205})
     for i, ln in enumerate(lines):
         a, b = L[i]
         for k in ([ln["kw"]] if isinstance(ln.get("kw"), dict) else ln.get("kw") or []):
@@ -145,7 +150,9 @@ def build(cs):
         "caption_style": {"style": "minimal", "y": 1480, "size": 52, "max_words": 4},
         "lufs": -14, "sfx_db": -22, "zoom_levels": [[1.0, 1.02], [1.02, 1.04]], "zoom": zoom, "zoom_origin": [0.5, 0.4],
         "energy": {"cut_flash": 0.12, "punch": 0.07},
-        "reel": cs["reel"], "source": cs["source"], "segments": segs, "cover_text": cs.get("cover", ""),
+        "reel": cs["reel"], "source": cs["source"], "segments": segs,
+        "cover_text": cov if isinstance(cov, str) else " ".join(cov.get(k, "") for k in ("quote", "result")).strip(),
+        **({"cover": cov} if isinstance(cov, dict) else {}),
         "captions": [{"from": round(ln["islands"][0][0] - PRE, 2), "to": round(ln["islands"][-1][1] + POST, 2), "text": ln["text"]}
                      for ln in lines],
         "elements": els, "effects": effects, "stickers": stickers, "broll": broll, "bigwords": [],

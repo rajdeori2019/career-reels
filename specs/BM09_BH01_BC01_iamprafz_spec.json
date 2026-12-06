@@ -331,18 +331,21 @@
  "cover_text": "IS 1 LINE SE *OFFER* GAYA",
  "elements": [
   {
-   "type": "cover_card",
-   "text": "IS 1 LINE SE *OFFER* GAYA",
+   "type": "cover_stack",
+   "badge": "RECRUITER · 13+ YEARS",
+   "quote": "“SAB CLEAR HAI”",
+   "result": "= OFFER GAYA",
    "from": 27.61,
    "to": 30.83,
-   "y": 205
+   "y": 95,
+   "result_y": 1330
   },
   {
    "type": "keyword",
    "small": "aap kuch aur bolte ho",
    "big": "HR SUNTA HAI",
-   "at": 29.97,
-   "dur": 1.6,
+   "at": 30.77,
+   "dur": 1.0,
    "y": 1330,
    "size": 110,
    "color": "yellow"
@@ -744,5 +747,11 @@
  "approvals": {
   "gate1": "6 Dec 2026: no background change; only the approved style sheet; every angle about 3 s; more colour, motion graphics, SFX, VFX; cut every retake",
   "gate2": "2026-12-06 auto (30-Day System)"
+ },
+ "cover": {
+  "badge": "RECRUITER · 13+ YEARS",
+  "top": "INTERVIEW KI LAST LINE",
+  "quote": "“SAB CLEAR HAI”",
+  "result": "= OFFER GAYA"
  }
 }

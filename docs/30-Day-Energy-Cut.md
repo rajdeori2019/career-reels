@@ -10,7 +10,11 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 2. **Only Proven styles from the TRI Reel Style Guide**, inside the guide's limits: one camera shake, one showpiece (X4 glitch may be used at each section turn), max 2 clip-art, max 2 punch-ins, and the Energy v3 colour grade as it is.
 3. **Cut every retake, repeat, false start and long pause.** Decide like a real editor; keep the last good take.
 4. **High energy:** a new camera angle at least every 2.8 s, a graphic on almost every line, stock cutaways, transitions and SFX.
-5. **Thumbnail in the start:** the reel opens with the cover title (black card, key word on yellow) for the first 2.6 s. The cover image uses the same card on his real frame.
+5. **Thumbnail in the start, and a strong cover** (from the thumbnail playbook, approved look on BM09): a text stack of at most 4 short boxes, each <= 8 words:
+   credential pill ("RECRUITER · 13+ YEARS"), optional dark context line ("INTERVIEW KI LAST LINE"), **the mistake quote on yellow with a red X** ("SAB CLEAR HAI"), **the result on red** ("= OFFER GAYA").
+   - Opening 2.6 s of the reel (`cover_stack`): pill + quote above his head, result box on his chest, live video, his face clear.
+   - Cover / YouTube / LinkedIn thumbnail (`variants.stack_cover`): same boxes stacked above his head, sharp frame with a direct gaze (no blur, no shouting face), real room, everything inside the 3:4 grid crop (y 240-1680).
+   - One yellow and one red accent only. Heavy sans (Poppins ExtraBold), no outlines or gradients.
 6. **No text on his face.** Big words and captions sit on his chest. Cards and headers sit above his head.
 7. **He approves the finished reel in Review before anything is scheduled.** Nothing posts on its own.
 
@@ -35,7 +39,7 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 
 | Moment | Style | How BM09 did it |
 |---|---|---|
-| First 2.6 s | Cover title (thumbnail look) | "IS 1 LINE SE *OFFER* GAYA", black card, key word on yellow, above his head |
+| First 2.6 s | Thumbnail stack (`cover_stack`) | "RECRUITER · 13+ YEARS" + "SAB CLEAR HAI" (yellow, red X) above the head, "= OFFER GAYA" (red) on the chest |
 | Every cut + every 2.8 s | L1 / M1 angle change | wide 1.00 -> close 1.11 -> medium 1.05, centred on the face (`zoom_origin` [0.5, 0.4]), small white flash on cuts (`cut_flash` 0.12) |
 | Almost every line | B9 keyword slam | small lead-in + BIG word on the chest (y 1330), yellow or white, plate on B-roll |
 | Skit roles | H2 labels | HR / CANDIDATE yellow labels |
