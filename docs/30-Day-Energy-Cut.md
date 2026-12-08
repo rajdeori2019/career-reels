@@ -10,7 +10,14 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 2. **Only Proven styles from the TRI Reel Style Guide**, inside the guide's limits: one camera shake, one showpiece (X4 glitch may be used at each section turn), max 2 clip-art, max 2 punch-ins, and the Energy v3 colour grade as it is.
 3. **Cut every retake, repeat, false start and long pause.** Decide like a real editor; keep the last good take.
 4. **High energy:** a new camera angle at least every 2.8 s, a graphic on almost every line, stock cutaways, transitions and SFX.
-5. **Thumbnail in the start:** the reel opens with the cover title (black card, key word on yellow) for the first 2.6 s. The cover image uses the same card on his real frame.
+5. **Thumbnail = a curiosity hook, learned from the TPH sheet** (Prafulla, 6 Dec 2026: "the hook thumbnail text should be strong ... hook and hold people with lots of curiosity. learn from TPH sheet ok hooks").
+   - Write 3-5 thumbnail hooks for the reel and score each with TPH `check_hook_history`. **Use only OK or STRONG** (BM09: "'Nahi sir, sab clear' vs 1 sawaal. Final round me kaunsi line chalti hai?" = Head To Head, 71.5 STRONG; "SAB CLEAR HAI = OFFER GAYA" scored WEAK).
+   - What scores: a number or a "vs", the exact quoted line, a specific moment (final round, screening, last 10 seconds), 9-12 words, and a question the video answers. Never give the answer on the thumbnail.
+   - **Max 6-7 words on the whole thumbnail** (Prafulla, 6 Dec 2026: "Too much text ... less than 6 to 7 words only").
+   - **Approved look (BM09, option C):** the candidate's exact line in a white speech bubble + the verdict huge on red: **"NAHI SIR, SAB CLEAR." / OFFER GAYA** (6 words). One idea, one accent.
+   - **Face sells it:** pick a sharp frame with a clear, matching expression (BM09: surprised, eyebrows up, mouth closed at 0.17 s), never a mid-word open mouth or a soft frame. Face large (fills the lower 2/3), lightly sharpened, dark top with a soft red glow behind the words, soft shadows under the boxes (`cover_stack.bubble_cover`).
+   - Opening 2.6 s: same bubble above his head, red verdict on his chest, and the reel starts on the same face as the cover.
+   - Webcam stills are soft; a phone photo (same expression) for the cover would look sharper. Ask for one when a reel matters.
 6. **No text on his face.** Big words and captions sit on his chest. Cards and headers sit above his head.
 7. **He approves the finished reel in Review before anything is scheduled.** Nothing posts on its own.
 
@@ -35,7 +42,7 @@ Use this for every 30-Day reel recorded on the webcam (landscape, Teams/laptop).
 
 | Moment | Style | How BM09 did it |
 |---|---|---|
-| First 2.6 s | Cover title (thumbnail look) | "IS 1 LINE SE *OFFER* GAYA", black card, key word on yellow, above his head |
+| First 2.6 s | Thumbnail stack (`cover_stack`) | speech bubble "“NAHI SIR, SAB CLEAR.”" above the head, "OFFER GAYA" big on red on the chest (6 words) |
 | Every cut + every 2.8 s | L1 / M1 angle change | wide 1.00 -> close 1.11 -> medium 1.05, centred on the face (`zoom_origin` [0.5, 0.4]), small white flash on cuts (`cut_flash` 0.12) |
 | Almost every line | B9 keyword slam | small lead-in + BIG word on the chest (y 1330), yellow or white, plate on B-roll |
 | Skit roles | H2 labels | HR / CANDIDATE yellow labels |

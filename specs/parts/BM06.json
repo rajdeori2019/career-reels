@@ -1,0 +1,415 @@
+{
+ "id": "BM06",
+ "kind": "meat",
+ "speed": 1.2,
+ "lines": [
+  {
+   "islands": [
+    [
+     8.75,
+     9.37
+    ],
+    [
+     9.66,
+     11.17
+    ]
+   ],
+   "text": "Kya aapne ye sawaal pehle suna hai?",
+   "kw": {
+    "small": "kya aapne ye",
+    "big": "SAWAAL SUNA?",
+    "dt": 0.4,
+    "dur": 1.2
+   }
+  },
+  {
+   "islands": [
+    [
+     12.72,
+     13.94
+    ],
+    [
+     14.52,
+     15.19
+    ],
+    [
+     15.44,
+     16.24
+    ]
+   ],
+   "text": "HR poochta hai, shaadi ka kya plan hai?",
+   "label": "HR",
+   "label_to": 23.48,
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/hr_asks.mp4",
+   "broll_at": [
+    12.66,
+    14.0
+   ],
+   "kw": {
+    "small": "HR poochta hai",
+    "big": "SHAADI KA PLAN?",
+    "dt": 1.9,
+    "dur": 1.6
+   }
+  },
+  {
+   "islands": [
+    [
+     20.28,
+     21.22
+    ],
+    [
+     21.57,
+     22.15
+    ],
+    [
+     22.38,
+     23.48
+    ]
+   ],
+   "text": "Join karke company chhod toh nahi doge?",
+   "kw": {
+    "small": "join karke",
+    "big": "CHHOD DOGE?",
+    "dt": 1.3,
+    "dur": 1.4,
+    "color": "white"
+   }
+  },
+  {
+   "islands": [
+    [
+     26.42,
+     27.84
+    ]
+   ],
+   "text": "Candidate ka response,",
+   "label": "Candidate",
+   "label_to": 40.9,
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/cand_answers.mp4"
+  },
+  {
+   "islands": [
+    [
+     36.22,
+     38.01
+    ],
+    [
+     38.86,
+     40.9
+    ]
+   ],
+   "text": "Sorry, ye personal hai. Aap ye nahi pooch sakte.",
+   "kw": {
+    "small": "sorry",
+    "big": "PERSONAL HAI",
+    "dt": 0.6,
+    "dur": 1.4,
+    "color": "white"
+   },
+   "sticker": "cross",
+   "sticker_to": 40.9
+  },
+  {
+   "islands": [
+    [
+     43.71,
+     44.09
+    ],
+    [
+     44.49,
+     44.93
+    ],
+    [
+     45.22,
+     46.42
+    ]
+   ],
+   "text": "Aur ye mera point of view hai.",
+   "kw": {
+    "small": "ye mera",
+    "big": "POINT OF VIEW",
+    "dt": 1.2,
+    "dur": 1.4,
+    "plate": true
+   }
+  },
+  {
+   "islands": [
+    [
+     48.16,
+     48.59
+    ],
+    [
+     49.42,
+     51.28
+    ]
+   ],
+   "text": "Dekho, sawaal galat hai, maanta hoon.",
+   "kw": {
+    "small": "sawaal",
+    "big": "GALAT HAI",
+    "dt": 1.3,
+    "dur": 1.2
+   }
+  },
+  {
+   "islands": [
+    [
+     58.78,
+     62.87
+    ]
+   ],
+   "text": "Lekin us sawaal ke peeche jo darr hai, woh asli hai."
+  },
+  {
+   "islands": [
+    [
+     70.35,
+     77.96
+    ]
+   ],
+   "text": "HR check karna chahta hai ki jo candidate hum offer karna chahte hain, woh tikega ya nahi?",
+   "broll": "D:/Prafulla Goal/tri-reel-studio/jobs/20261205-192428-15bc/broll/v2/hr_listens.mp4",
+   "broll_at": [
+    70.3,
+    72.6
+   ],
+   "kw": {
+    "small": "candidate",
+    "big": "TIKEGA YA NAHI?",
+    "dt": 5.8,
+    "dur": 1.8
+   }
+  },
+  {
+   "islands": [
+    [
+     82.39,
+     83.45
+    ],
+    [
+     83.74,
+     86.31
+    ],
+    [
+     89.56,
+     91.03
+    ]
+   ],
+   "text": "Toh as a candidate aapko us darr ka jawab dena hota hai, sawaal ka nahi.",
+   "kw": [
+    {
+     "small": "jawab do",
+     "big": "DARR KA",
+     "dt": 2.0,
+     "dur": 1.4,
+     "color": "white",
+     "size": 130
+    },
+    {
+     "small": "sawaal ka",
+     "big": "NAHI",
+     "dt": 7.3,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "islands": [
+    [
+     100.61,
+     102.97
+    ]
+   ],
+   "text": "Toh as a candidate aap ye bol sakte ho,"
+  },
+  {
+   "islands": [
+    [
+     104.68,
+     105.58
+    ],
+    [
+     105.93,
+     106.54
+    ],
+    [
+     106.9,
+     108.62
+    ]
+   ],
+   "text": "Personal plan main share nahi karunga ya karungi,",
+   "label": "Aap",
+   "label_to": 132.85
+  },
+  {
+   "islands": [
+    [
+     119.49,
+     121.85
+    ],
+    [
+     122.11,
+     123.02
+    ],
+    [
+     123.44,
+     124.99
+    ]
+   ],
+   "text": "lekin main is role ke liye lambe time ka plan karke aa raha hoon,",
+   "sticker": "briefcase",
+   "sticker_to": 124.99
+  },
+  {
+   "islands": [
+    [
+     128.98,
+     129.83
+    ],
+    [
+     130.1,
+     131.56
+    ],
+    [
+     131.93,
+     132.85
+    ]
+   ],
+   "text": "aur ye role mere career plan pe fit hota hai."
+  },
+  {
+   "islands": [
+    [
+     144.81,
+     145.15
+    ],
+    [
+     145.54,
+     146.48
+    ],
+    [
+     146.95,
+     148.77
+    ],
+    [
+     149.78,
+     150.24
+    ],
+    [
+     151.01,
+     151.91
+    ],
+    [
+     152.15,
+     154.25
+    ]
+   ],
+   "text": "Aur mera doosra point of view, agar koi company ye question baar baar pooche,",
+   "kw": {
+    "small": "agar company",
+    "big": "BAAR BAAR PUCHHE",
+    "dt": 6.4,
+    "dur": 1.6,
+    "color": "white"
+   }
+  },
+  {
+   "islands": [
+    [
+     154.51,
+     155.66
+    ],
+    [
+     156.12,
+     157.0
+    ],
+    [
+     157.26,
+     157.71
+    ],
+    [
+     157.95,
+     158.59
+    ]
+   ],
+   "text": "toh samajh lo company ka culture kaisa hai.",
+   "kw": {
+    "small": "samajh lo",
+    "big": "CULTURE DEKHO",
+    "dt": 1.8,
+    "dur": 1.6,
+    "plate": true
+   }
+  }
+ ],
+ "header": [
+  {
+   "num": "#1",
+   "text": "Galat jawab",
+   "from_line": 3,
+   "to_line": 4
+  },
+  {
+   "num": "#2",
+   "text": "Sahi jawab",
+   "from_line": 10,
+   "to_line": 13
+  }
+ ],
+ "glitch_lines": [
+  5,
+  10
+ ],
+ "shake_line": 7,
+ "punch_lines": [
+  7,
+  9
+ ],
+ "stamp": {
+  "text": "Offer gaya",
+  "at": 41.0,
+  "dur": 0.6
+ },
+ "typing_box": {
+  "line": 11,
+  "text": "Personal plan share nahi karunga, lekin is role ke liye lamba plan hai.",
+  "label": "Aap"
+ },
+ "build_card": {
+  "line": 13,
+  "title": "Sahi jawab",
+  "to": 133.2,
+  "chips": [
+   [
+    "Lamba plan",
+    0.3
+   ],
+   [
+    "Career fit",
+    1.6
+   ]
+  ],
+  "badge": [
+   "Sahi",
+   131.9
+  ]
+ },
+ "cover": {
+  "bubble": "“SHAADI KA KYA PLAN HAI?”",
+  "result": "YE JAWAB MAT DENA",
+  "result_style": "red_big",
+  "face_t": 0.17
+ },
+ "music_file": "D:/Prafulla Goal/Career Reels/Music/Monkeys20Monkeys.mp3",
+ "music_start": 12.0,
+ "approved": "pending (Claude, 8 Dec 2026, recipe)",
+ "myth": {
+  "line": 7,
+  "myth": "Sawaal galat hai",
+  "truth": "Darr asli hai",
+  "strike_dt": 1.0,
+  "truth_dt": 2.3
+ }
+}

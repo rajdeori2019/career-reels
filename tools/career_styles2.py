@@ -613,6 +613,26 @@ class ShopButton:         # E4 button springs in, cursor taps, ripple, shine, pu
             d.polygon([(cx + x, cy + yy) for x, yy in pts], fill=WHITE, outline=INK, width=4)
 
 
+class CoverStack:         # opening thumbnail (approved 6 Dec 2026): pill + Head-To-Head row / quote above the head, question box on the chest
+    """{"type": "cover_stack", "badge": "...", "vs": ["\u201cNAHI SIR\u201d", "1 SAWAAL"], "result": "WOH 1 SAWAAL KYA HAI?",
+        "from": 0, "to": 2.6, "y": 95, "result_y": 1330}   (or "quote" instead of "vs"; see tools/cover_stack.py)"""
+    def __init__(self, s):
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).parent)); import cover_stack as cs
+        self.s = s
+        self.top = cs.stack(s, 1040, with_top=False, with_result=False)
+        self.res = cs.fit_w(cs.result_box(s, s.get("size", 1.0)), 1040) if s.get("result") else None
+    def draw(self, c, t):
+        s = self.s; a, b = s.get("from", 0), s.get("to", 2.6)
+        if not (a <= t <= b + 0.25): return
+        out = 1 - ease_io((t - b) / 0.25) if t > b else 1
+        if self.top is not None:
+            k = back_out((t - a) / 0.3) if a > 0 else 1
+            place(c, self.top, W / 2, s.get("y", 95) + self.top.height / 2, scale=0.9 + 0.1 * k, alpha=out)
+        if self.res is not None:
+            k2 = back_out((t - a - 0.15) / 0.3) if (a == 0 or t >= a + 0.15) else 0
+            place(c, self.res, W / 2, s.get("result_y", 1330), scale=0.85 + 0.15 * k2, alpha=out)
+
 # ======================= registry =======================
 ELEMENTS = {
     "skit_label": SkitLabel, "rising_headline": RisingHeadline, "myth": MythCrossed,
@@ -882,5 +902,5 @@ class CoverCard:          # opening title, first ~2.5 s: the thumbnail's black c
         c.alpha_composite(im, ((W - im.width) // 2, int(self.s.get("y", 190))))
 
 
-ELEMENTS.update({"cover_card": CoverCard, "header": SectionHeader, "build_card": BuildCard, "keyword": KeywordSlam, "typing_box": TypingBox,
+ELEMENTS.update({"cover_card": CoverCard, "cover_stack": CoverStack, "header": SectionHeader, "build_card": BuildCard, "keyword": KeywordSlam, "typing_box": TypingBox,
                  "pop_bg": PopBackground, "serif_title": SerifTitle})
