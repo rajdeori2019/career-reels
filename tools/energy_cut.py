@@ -11,8 +11,8 @@ Two steps:
 Cut sheet (times in SOURCE seconds; islands = stretches of speech to KEEP, picked with retake_ear.py + transcript):
 {
  "reel": "BM09_BH01_BC01_iamprafz", "source": ".../src_real.mp4", "speed": 1.2, "handle": "@iamprafz",
- "cover": {"vs": ["\u201cNAHI SIR\u201d", "1 SAWAAL"],                             # thumbnail: opening 2.6 s + cover image
-           "result": "KAUNSA SAWAAL?", "result_style": "question", "size": 1.35},       # MAX 7 WORDS in total; open loop
+ "cover": {"bubble": "\u201cNAHI SIR, SAB CLEAR.\u201d", "result": "OFFER GAYA",  # thumbnail (approved look): opening 2.6 s
+           "result_style": "red_big", "face_t": 0.17},                                  # + cover; MAX 7 WORDS; face_t = cover frame
  # Cover text rule: build it from a TPH hook that scores OK/STRONG (check_hook_history), never give the answer away.
  "music_file": ".../Music/x.mp3", "music_start": 41.1,
  "lines": [ {"islands": [[27.77, 28.04], [28.46, 29.66]], "text": "Aap kuch aur bolte ho, ...",
@@ -99,7 +99,7 @@ def build(cs):
     els, sfx, broll, stickers = [], [["whoosh", L[0][0]]], [], []
     cov = cs.get("cover")
     if isinstance(cov, dict):        # approved thumbnail opening: credential pill + quote with red X above the head, result on the chest
-        els.append({"type": "cover_stack", **{k: cov[k] for k in ("badge", "vs", "quote", "result", "result_style", "size") if k in cov},
+        els.append({"type": "cover_stack", **{k: cov[k] for k in ("badge", "vs", "quote", "bubble", "result", "result_style", "size") if k in cov},
                     "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 110, "result_y": 1330})
     elif cov:
         els.append({"type": "cover_card", "text": cov, "from": L[0][0] - PRE - 0.1, "to": round(src_at(2.6), 2), "y": 205})
@@ -135,6 +135,12 @@ def build(cs):
               "chips": [{"text": t, "at": (a + x if x < 30 else x)} for t, x in bc.get("chips", [])]}
         if bc.get("badge"): el["badge"] = {"text": bc["badge"][0], "at": bc["badge"][1]}
         els.append(el); sfx.append(["chime", a])
+    if cs.get("myth"):                 # H4: wrong belief struck through in red, the truth replaces it (chest, like keywords)
+        my = cs["myth"]; a, b = L[my["line"]]
+        st = a + my.get("strike_dt", 0.8)
+        els.append({"type": "myth", "myth": my["myth"], "truth": my["truth"], "from": a, "to": my.get("to", b + 0.5),
+                    "strike_at": st, "truth_at": a + my.get("truth_dt", my.get("strike_dt", 0.8) + 0.5), "y": my.get("y", 1330),
+                    "size": my.get("size", 64)}); sfx += [["swish", st]]
     if cs.get("comment_keyword"):
         ck = cs["comment_keyword"]; a = L[ck["line"]][0] + 0.2
         els.append({"type": "comment_keyword", "keyword": ck["keyword"], "from": a, "y": 1300}); sfx.append(["chime", a])
@@ -146,13 +152,14 @@ def build(cs):
     codes += sorted({{"cross": "K6", "check": "K5", "question": "K2", "briefcase": "K7", "share": "K8", "link": "K3",
                       "chat": "K1", "doc": "K4"}[s["kind"]] for s in stickers})
     if any(ln.get("label") for ln in lines): codes.append("H2")
+    if cs.get("myth"): codes.append("H4")
     return {
         "speed": speed, "time_base": "source", "bg_change": False, "look": ENERGY_LOOK,
         "caption_style": {"style": "minimal", "y": 1480, "size": 52, "max_words": 4},
         "lufs": -14, "sfx_db": -22, "zoom_levels": [[1.0, 1.02], [1.02, 1.04]], "zoom": zoom, "zoom_origin": [0.5, 0.4],
         "energy": {"cut_flash": 0.12, "punch": 0.07},
         "reel": cs["reel"], "source": cs["source"], "segments": segs,
-        "cover_text": cov if isinstance(cov, str) else " ".join([" VS ".join(cov.get("vs", [])), cov.get("quote", ""), cov.get("result", "")]).strip(),
+        "cover_text": cov if isinstance(cov, str) else " ".join([" VS ".join(cov.get("vs", [])), cov.get("quote", ""), cov.get("bubble", ""), cov.get("result", "")]).split() and " ".join(" ".join([" VS ".join(cov.get("vs", [])), cov.get("quote", ""), cov.get("bubble", ""), cov.get("result", "")]).split()),
         **({"cover": cov} if isinstance(cov, dict) else {}),
         "captions": [{"from": round(ln["islands"][0][0] - PRE, 2), "to": round(ln["islands"][-1][1] + POST, 2), "text": ln["text"]}
                      for ln in lines],

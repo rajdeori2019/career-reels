@@ -81,6 +81,8 @@ def stack(cover, width=1040, with_top=True, with_result=True, scale=1.0):
         row.alpha_composite(lb, (0, (h - lb.height) // 2)); row.alpha_composite(vs, (lb.width + gap, (h - vs.height) // 2 + 8))
         row.alpha_composite(rb, (lb.width + vs.width + 2 * gap, (h - rb.height) // 2))
         parts.append(fit_w(row, width))
+    elif cover.get("bubble"):
+        parts.append(fit_w(bubble_box(cover["bubble"], int(64 * s)), width))
     elif cover.get("quote"):
         q = box(cover["quote"], font(int(104 * s)), INK, YEL, int(40 * s), int(18 * s), rot=-2)
         parts.append(fit_w(_with_icon(q, badge_icon("x", int(54 * s))), width))
@@ -96,6 +98,8 @@ def stack(cover, width=1040, with_top=True, with_result=True, scale=1.0):
 
 
 def result_box(cover, s=1.0):
+    if cover.get("result_style") == "red_big":
+        return red_big(cover["result"], int(130 * s))
     if cover.get("result_style", "question") == "red":
         return box(cover["result"], font(int(92 * s)), WHT, RED, int(38 * s), int(14 * s))
     return box(cover["result"], font(int(80 * s)), YEL, (12, 12, 12, 245), int(36 * s), int(18 * s), border=YEL)
@@ -103,6 +107,8 @@ def result_box(cover, s=1.0):
 
 def cover_image(img, cover, out, face_scale=None, put_head=None):
     """Cover / thumbnail: real frame (no cut-out), stack above the head, everything inside the 3:4 grid crop."""
+    if cover.get("bubble"):
+        return bubble_cover(img, cover, out)
     import numpy as np
     W, H = 1080, 1920
     if face_scale is None:   # fewer words -> more room for the face
@@ -122,4 +128,57 @@ def cover_image(img, cover, out, face_scale=None, put_head=None):
     if st is not None:
         c.alpha_composite(st, ((W - st.width) // 2, top_y))
     c.convert("RGB").save(out, quality=92)
+    return out
+
+
+# ---- "bubble" style (approved on BM09, 6 Dec 2026: option C) -------------------------------------------------------
+# cover = {"bubble": "\u201cNAHI SIR, SAB CLEAR.\u201d", "result": "OFFER GAYA", "result_style": "red_big", "face_t": 0.17}
+# Candidate's line in a white speech bubble + the verdict huge on red. Surprised face, filling the frame.
+from PIL import ImageFilter, ImageEnhance
+
+
+def bubble_box(text, fs=64):
+    f = font(fs); d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1))); b = d0.textbbox((0, 0), text, font=f)
+    px, py = 44, 26; w, h = b[2] - b[0] + 2 * px, b[3] - b[1] + 2 * py
+    im = Image.new("RGBA", (w + 20, h + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w, h], 34, fill=WHT); d.polygon([(90, h - 4), (160, h - 4), (70, h + 50)], fill=WHT)
+    d.text((px - b[0], py - b[1]), text, font=f, fill=INK)
+    return im
+
+
+def red_big(text, fs=140, rot=-3):
+    f = font(fs); d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1))); b = d0.textbbox((0, 0), text, font=f)
+    px, py = 52, 22; w, h = b[2] - b[0] + 2 * px, b[3] - b[1] + 2 * py
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], 26, fill=(229, 40, 40, 255)); d.text((px - b[0], py - b[1]), text, font=f, fill=WHT)
+    return im.rotate(rot, expand=True, resample=Image.BICUBIC)
+
+
+def soft_shadow(im, blur=18, op=150, off=(0, 10)):
+    a = im.getchannel("A").filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * op / 255))
+    out = Image.new("RGBA", (im.width + 80, im.height + 80), (0, 0, 0, 0)); s2 = Image.new("RGBA", im.size, (0, 0, 0, 255))
+    s2.putalpha(a); out.alpha_composite(s2, (40 + off[0], 40 + off[1])); out.alpha_composite(im, (40, 40)); return out
+
+
+def bubble_cover(img, cover, out, face_scale=1.15, head_at=700):
+    """Cover / thumbnail in the bubble style: face large (fills the lower 2/3, sharpened), dark top with a soft red
+    glow, bubble + red verdict above the head, everything inside the 3:4 grid crop."""
+    import numpy as np
+    W, H = 1080, 1920
+    face = img.convert("RGB").resize((W, int(W * img.height / img.width)))
+    face = ImageEnhance.Contrast(face.filter(ImageFilter.UnsharpMask(2, 80, 3))).enhance(1.06)
+    g = np.asarray(face.convert("L"), np.float32)[:, 400:680].mean(1)
+    head = next((y for y in range(250, int(face.height * 0.7)) if g[y] > 30), 450)
+    fr = face.resize((int(W * face_scale), int(face.height * face_scale)), Image.LANCZOS)
+    c = Image.new("RGB", (W, H), (0, 0, 0)); c.paste(fr, ((W - fr.width) // 2, head_at - int(head * face_scale))); c = c.convert("RGBA")
+    a = np.zeros((H, W), np.float32); a[:head_at - 80] = 1; a[head_at - 80:head_at + 80] = np.linspace(1, 0, 160)[:, None]
+    top = Image.new("RGBA", (W, H), (6, 6, 8, 255)); top.putalpha(Image.fromarray((a * 255).astype(np.uint8))); c.alpha_composite(top)
+    glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse([140, 300, 940, 700], fill=70)
+    gl = Image.new("RGBA", (W, H), (229, 40, 40, 255)); gl.putalpha(glow.filter(ImageFilter.GaussianBlur(120))); c.alpha_composite(gl)
+    y = 250
+    if cover.get("bubble"):
+        b = soft_shadow(fit_w(bubble_box(cover["bubble"]), 1000)); c.alpha_composite(b, ((W - b.width) // 2 - 20, y)); y += b.height - 70
+    if cover.get("result"):
+        r = soft_shadow(fit_w(red_big(cover["result"]), 1020)); c.alpha_composite(r, ((W - r.width) // 2, y))
+    c.convert("RGB").save(out, quality=93)
     return out

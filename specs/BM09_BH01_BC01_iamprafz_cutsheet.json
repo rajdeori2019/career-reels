@@ -4,13 +4,10 @@
  "speed": 1.2,
  "handle": "@iamprafz",
  "cover": {
-  "vs": [
-   "“NAHI SIR”",
-   "1 SAWAAL"
-  ],
-  "result": "KAUNSA SAWAAL?",
-  "result_style": "question",
-  "size": 1.35
+  "bubble": "“NAHI SIR, SAB CLEAR.”",
+  "result": "OFFER GAYA",
+  "result_style": "red_big",
+  "face_t": 0.17
  },
  "music_file": "D:/Prafulla Goal/Career Reels/Music/Monkeys20Monkeys.mp3",
  "music_start": 41.1,
@@ -406,10 +403,7 @@
   11
  ],
  "cover_hook": {
-  "text": "'Nahi sir' vs 1 sawaal. Kaunsa sawaal?",
-  "formula": "17. Head To Head",
-  "hookscore": 62.6,
-  "verdict": "OK",
-  "words_on_thumbnail": 7
+  "chosen_by": "Prafulla (option C of 3)",
+  "words_on_thumbnail": 6
  }
 }
