@@ -359,7 +359,7 @@ class SavePill:        # E1 Save this pill + bookmark
                 dr2.ellipse([px - 13, py - 13, px + 13, py + 13], fill=INK)
             dr2.line([(sx, 60), (sx + 44, 34)], fill=INK, width=7); dr2.line([(sx, 60), (sx + 44, 86)], fill=INK, width=7)
             pill = pill2; w = pill.width
-        handle = spec.get("handle")
+        handle = None   # 16 Dec 2026, Prafulla: never show @iamprafz on screen (spec keeps the handle for logs)
         if handle:
             hb = d.textbbox((0, 0), handle, font=h)
             full = Image.new("RGBA", (max(w, hb[2] + 10), hh + 70), (0, 0, 0, 0))
@@ -470,6 +470,36 @@ def cmd_cut(spec_f, work):
 MATTE_STEP = max(1, min(3, int(os.environ.get("CR_MATTE_STEP", "3"))))   # 3 = every 3rd frame; 1 = every frame
 
 
+def clean_matte(m):
+    """8 Dec 2026, his note "my head is not in good shape": one solid person, smooth round head line.
+    Keeps the person (biggest piece + pieces touching the bottom edge), fills holes, removes loose room patches,
+    then rounds the contour (blur + threshold) and feathers it 1-2 px."""
+    import cv2
+    a = np.asarray(m, np.uint8)
+    hard = (a > 128).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(hard, 8)
+    if n > 1:
+        areas = st[1:, cv2.CC_STAT_AREA]; big = 1 + int(np.argmax(areas))
+        keep = np.zeros(n, bool); keep[big] = True
+        for i in range(1, n):
+            if st[i, cv2.CC_STAT_TOP] + st[i, cv2.CC_STAT_HEIGHT] >= a.shape[0] - 2 and st[i, cv2.CC_STAT_AREA] > 0.02 * areas.max():
+                keep[i] = True
+        hard = keep[lab].astype(np.uint8)
+    inv = (1 - hard).astype(np.uint8); ff = inv.copy(); msk = np.zeros((a.shape[0] + 2, a.shape[1] + 2), np.uint8)
+    cv2.floodFill(ff, msk, (0, 0), 2); hard[ff == 1] = 1                     # holes inside him
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))
+    hard = cv2.morphologyEx(hard, cv2.MORPH_OPEN, k)                         # cut thin spikes / wall slivers
+    rows = np.where(hard.any(1))[0]
+    if len(rows):                                                             # head + hair zone: a rounder shape
+        y0 = int(rows[0]); y1 = min(a.shape[0], y0 + 520)
+        kh = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))
+        top = cv2.morphologyEx(hard[:y1 + 60], cv2.MORPH_OPEN, kh)[:y1]
+        hard[y0:y1] = top[y0:y1]
+    sm = cv2.GaussianBlur(hard.astype(np.float32), (0, 0), 7)                # round the head line
+    out = cv2.GaussianBlur((sm > 0.5).astype(np.float32), (0, 0), 1.3)
+    return Image.fromarray((out * 255).astype(np.uint8))
+
+
 class Mattes:
     def __init__(self, work): self.d = Path(work) / "matte"; self._c = {}
     def get(self, t):
@@ -478,7 +508,7 @@ class Mattes:
         m = None
         for j in (i, i - 1, i + 1, i - 2, i + 2):      # tolerate a skipped frame instead of dropping the person
             p = self.d / f"{j:05d}.png"
-            if p.exists(): m = Image.open(p).convert("L").resize((W, H), Image.BILINEAR); break
+            if p.exists(): m = clean_matte(Image.open(p).convert("L").resize((W, H), Image.BICUBIC)); break
         self._c = {i: m}
         return m
 
@@ -607,15 +637,27 @@ def build(spec):
     if spec.get("save"): hide.append((spec["save"]["at"], 1e9))
     for b in spec.get("behind_titles", []): els.append(BehindTitle(b))
     for b in spec.get("bigwords", []): els.append(BehindWord(b) if b.get("behind") else BigWord(b))
+    # 8 Dec 2026: while a screen sits on top (L2 split), his face is in the lower panel: captions and big
+    # chest words move up onto the bottom edge of the screen so nothing covers his face.
+    splits = [(fx["from"], fx["to"], int(H * fx.get("top", 0.46))) for fx in spec.get("effects", []) if fx.get("type") == "split"]
+    if splits:
+        for e in spec.get("elements", []):
+            a = e.get("at", e.get("from"))
+            if a is None or e.get("type") not in ("keyword", "number", "rising_headline", "stamp", "myth"): continue
+            for s0, s1, th in splits:
+                if s0 - 0.1 <= a <= s1: e["y"] = th - (210 if e.get("type") == "rising_headline" else 150)
     if spec.get("captions"):
         cs = spec.get("caption_style", {})
         hide2 = [h for h, b in zip(hide, spec.get("bigwords", []) + [None]) if not (b and b.get("behind"))] \
             if spec.get("bigwords") else hide
         for e in spec.get("elements", []):
             if e.get("type") == "keyword": hide2 = list(hide2) + [(e["at"], e["at"] + e.get("dur", 1.2) + 0.1)]
+            elif e.get("type") in ("number", "rising_headline", "stamp", "tick_list"):
+                hide2 = list(hide2) + [(e["from"], e["to"] + 0.1)]
         if cs.get("style") == "minimal":
             els.append(styles2().MinimalCaptions(spec["captions"], y=cs.get("y", 1480), size=cs.get("size", 52),
                                                  max_words=cs.get("max_words", 5), hide=hide2))
+            if splits: els[-1].y_win = [(s0, s1, th - 110) for s0, s1, th in splits]
         elif cs.get("style") == "karaoke":
             els.append(styles2().KaraokeCaptions(spec["captions"], y=cs.get("y", 1430), size=cs.get("size", 62),
                                                  max_words=cs.get("max_words", 5), hide=hide2))
@@ -641,11 +683,14 @@ def frames(work, t0, t1):
     p = subprocess.Popen(["ffmpeg", "-v", "quiet", "-ss", f"{t0:.3f}", "-t", f"{t1 - t0:.3f}", "-i", str(Path(work) / "cut.mp4"),
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     n = 0
-    while True:
-        buf = p.stdout.read(W * H * 3)
-        if len(buf) < W * H * 3: break
-        yield t0 + n / FPS, np.frombuffer(buf, np.uint8).reshape(H, W, 3); n += 1
-    p.stdout.close(); p.wait()
+    try:
+        while True:
+            buf = p.stdout.read(W * H * 3)
+            if len(buf) < W * H * 3: break
+            yield t0 + n / FPS, np.frombuffer(buf, np.uint8).reshape(H, W, 3); n += 1
+    finally:                                   # 8 Dec 2026: next(frames()) left ffmpeg alive per panel -> out of memory
+        if p.poll() is None: p.kill()
+        p.stdout.close(); p.wait()
 
 
 _LOOK = {}
@@ -895,7 +940,7 @@ def cmd_storyboard(spec_f, work, per_page=12):
         return lines
     panels = []
     for t, tag, text, a, b in beats:
-        fr = next(frames(work, t, t + 0.2))[1]
+        g = frames(work, t, t + 0.2); fr = next(g)[1]; g.close()
         im = compose(spec, els, t, fr).resize((PW, PH))
         card = Image.new("RGB", (PW, PH + TH), (250, 249, 246)); card.paste(im, (0, 0)); d = ImageDraw.Draw(card)
         d.rounded_rectangle([8, PH - 42, 8 + d.textlength(f" {tag}  {fmt(t)} ", font=fb) + 8, PH - 10], 8, fill=(17, 17, 17))
@@ -953,7 +998,9 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
     next to the u2net file) or u2net_human_seg.onnx (older, loses dark hair on a dark wall)."""
     import onnxruntime as ort
     spec = load_spec(spec_f, work); d = Path(work) / "matte"; d.mkdir(exist_ok=True)
-    rvm = Path(model).with_name("rvm_mobilenetv3_fp32.onnx")
+    # 8 Dec 2026: ResNet50 keeps his hair (mobilenet lost the top of his head); CR_MATTE_FAST=1 only for tests
+    rvm = Path(model).with_name("rvm_mobilenetv3_fp32.onnx" if os.environ.get("CR_MATTE_FAST") else "rvm_resnet50_fp32.onnx")
+    if not rvm.exists(): rvm = Path(model).with_name("rvm_mobilenetv3_fp32.onnx")
     if "rvm" not in Path(model).name.lower() and rvm.exists() and os.environ.get("CR_MATTE_MODEL", "rvm") == "rvm":
         model = str(rvm)
     use_rvm = "rvm" in Path(model).name.lower()
@@ -975,7 +1022,7 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
             top = pad_rows(fr)                              # landscape clip on a 9:16 canvas: flat band on top
             y0 = round(top * 960 / H)
             if use_rvm:
-                x = np.asarray(Image.fromarray(fr[top:]).resize((540, 960 - y0), Image.BILINEAR), np.float32) / 255.0
+                x = np.asarray(fr[top:], np.float32) / 255.0      # full resolution: hair strands survive
                 if x.shape != last_shape:                   # strip height changed (new part / B-roll): RVM memory is size-bound
                     rec, last_shape = [np.zeros((1, 1, 1, 1), np.float32)] * 4, x.shape
                     # 6 Dec 2026: fresh memory gives a blotchy first second (white blob on the hair in the hook);
@@ -983,13 +1030,13 @@ def cmd_matte(spec_f, work, model, t0=None, t1=None):
                     for _ in range(12):
                         _, _, *rec = sess.run(None, {"src": x.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1],
                                                      "r3i": rec[2], "r4i": rec[3],
-                                                     "downsample_ratio": np.array([0.375], np.float32)})
+                                                     "downsample_ratio": np.array([0.25], np.float32)})
                 _, pha, *rec = sess.run(None, {"src": x.transpose(2, 0, 1)[None], "r1i": rec[0], "r2i": rec[1],
                                                "r3i": rec[2], "r4i": rec[3],
-                                               "downsample_ratio": np.array([0.375], np.float32)})
-                o = pha[0, 0]
+                                               "downsample_ratio": np.array([0.25], np.float32)})
+                o = np.clip((pha[0, 0] - 0.08) / 0.84, 0, 1)    # drop the faint dark-wall haze around the hair
                 if p.exists(): continue                     # kept warm through cached frames, nothing to write
-                cut = Image.fromarray((np.clip(o, 0, 1) * 255).astype(np.uint8))
+                cut = Image.fromarray((np.clip(o, 0, 1) * 255).astype(np.uint8)).resize((540, 960 - y0), Image.LANCZOS)
             else:
                 x = np.asarray(Image.fromarray(fr[top:]).resize((320, 320), Image.BILINEAR), np.float32) / 255.0
                 x = ((x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).transpose(2, 0, 1)[None].astype(np.float32)

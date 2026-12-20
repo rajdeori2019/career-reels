@@ -53,9 +53,17 @@ def cutsheet(hook, meat, cta, offs, source, handle="@iamprafz", account="iampraf
         cs["header"] = [dict(h, from_line=h["from_line"] + hm, to_line=h["to_line"] + hm) for h in meat["header"]]
     for k in ("glitch_lines", "punch_lines"):
         if meat.get(k): cs[k] = [i + hm for i in meat[k]]
+    if meat.get("splits"):
+        cs["splits"] = [dict(x, **{"from": round(x["from"] + mo, 3), "to": round(x["to"] + mo, 3)}) for x in meat["splits"]]
     if meat.get("shake_line") is not None: cs["shake_line"] = meat["shake_line"] + hm
     if meat.get("stamp"): cs["stamp"] = dict(meat["stamp"], at=round(meat["stamp"]["at"] + mo, 3))
     if meat.get("typing_box"): cs["typing_box"] = dict(meat["typing_box"], line=meat["typing_box"]["line"] + hm)
+    if meat.get("phone_alert"): cs["phone_alert"] = dict(meat["phone_alert"], line=meat["phone_alert"]["line"] + hm)
+    if meat.get("tick_list"):
+        tl = json.loads(json.dumps(meat["tick_list"])); tl["line"] += hm
+        if "to_line" in tl: tl["to_line"] += hm
+        tl["items"] = [[t, (x + mo if x >= 30 else x)] for t, x in tl["items"]]
+        cs["tick_list"] = tl
     if meat.get("build_card"):
         bc = json.loads(json.dumps(meat["build_card"]))
         bc["line"] += hm
@@ -94,6 +102,11 @@ def cmd_reel(combo, framed, out, win_root=None, account="iamprafz"):
     sys.path.insert(0, str(HERE))
     import energy_cut
     spec = energy_cut.build(cs)
+    if "framed3" in str(framed):                    # raw recording: his face is in y 780-1920, nothing may sit there
+        spec.setdefault("face_box", [780, 1920])
+        spec["save"]["y"] = 560
+        for e in spec["elements"]:
+            if e["type"] == "tick_list": e["y"] = 470
     (out / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{combo}: {len(spec['segments'])} segments, {spec['segments'][-1][1]:.1f}s source, "
           f"~{sum(b - a for a, b in spec['segments']) / spec['speed']:.1f}s reel -> {out / 'spec.json'}")

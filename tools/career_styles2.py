@@ -448,11 +448,11 @@ class ScissorsTailor:     # B4 scissors cut along a dashed line and reveal the w
 
 class TickList:           # B5 card beside you, items tick off at their times
     def __init__(self, s):
-        self.s = s; self.f = font(40, "semi")
+        self.s = s; self.f = font(s.get("font", 40), "semi")
     def draw(self, c, t):
         s = self.s
         if not window(s, t): return
-        items = s["items"]; w, row = s.get("w", 380), 66; h = 40 + row * len(items)
+        items = s["items"]; w, row = s.get("w", 380), s.get("row", 66); h = 40 + row * len(items)
         im = card(w, h, 24, (255, 255, 255, 240)); d = ImageDraw.Draw(im)
         for i, it in enumerate(items):
             y = 22 + i * row; done = t >= it["at"]
@@ -463,6 +463,7 @@ class TickList:           # B5 card beside you, items tick off at their times
             d.text((80, y + 10), it["text"], font=self.f, fill=INK if done else (130, 134, 142, 255))
         k = ease_out((t - s["from"]) / 0.35); left = s.get("side", "left") == "left"
         x = (w / 2 + 40) if left else (W - w / 2 - 40)
+        if s.get("side") == "center": x = W / 2                      # 8 Dec 2026: below his chin, off the face
         place(c, shadow(im, 18, 130)[0], x + (-1 if left else 1) * 300 * (1 - k), s.get("y", 1150), alpha=fade_out(s, t))
 
 
@@ -574,7 +575,8 @@ class PartTwo:            # E3 "Part 2 tomorrow" card
         im = text_block([s.get("text", "PART 2 TOMORROW")], font(78), WHITE, bg=(17, 17, 17, 240), pad=(46, 26), radius=26)
         h = font(36, "semi"); d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         full = Image.new("RGBA", (im.width, im.height + 70), (0, 0, 0, 0)); full.alpha_composite(im, (0, 0))
-        ImageDraw.Draw(full).text(((im.width - d0.textlength(s.get("handle", ""), font=h)) / 2, im.height + 16), s.get("handle", ""),
+        ImageDraw.Draw(full).text(((im.width - d0.textlength("", font=h)) / 2, im.height + 16), "",  # 16 Dec 2026: no handle on screen
+
                                   font=h, fill=YELLOW, stroke_width=4, stroke_fill=(0, 0, 0, 220))
         self.img = shadow(full, 20, 140)[0]
     def draw(self, c, t):
@@ -674,8 +676,8 @@ class SectionHeader:      # numbered section header at the top that swaps per po
         num, txt = it.get("num", ""), it["text"]
         nw = d0.textlength(num + " ", font=self.f) if num else 0; tw = d0.textlength(txt, font=self.f)
         im = Image.new("RGBA", (int(nw + tw + 40), int(self.f.size * 1.5)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        if num: d.text((20, 6), num, font=self.f, fill=self.s.get("accent", (255, 92, 70, 255)), stroke_width=3, stroke_fill=(0, 0, 0, 120))
-        d.text((20 + nw, 6), txt, font=self.f, fill=WHITE, stroke_width=4, stroke_fill=(0, 0, 0, 150))
+        if num: d.text((20, 6), num, font=self.f, fill=self.s.get("accent", (255, 92, 70, 255)), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        d.text((20 + nw, 6), txt, font=self.f, fill=WHITE, stroke_width=6, stroke_fill=(0, 0, 0, 255))
         return fit(shadow(im, 12, 140)[0])
     def draw(self, c, t):
         for it in self.s["items"]:
@@ -722,9 +724,9 @@ class KeywordSlam:        # big two-tone keyword in the middle (small lead-in li
         bw = d0.textlength(big, font=fb); sw = d0.textlength(small, font=fs) if small else 0
         w = int(max(bw, sw) + 60); h = int(fb.size * 1.25 + (60 if small else 0))
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        if small: d.text(((w - sw) / 2, 0), small, font=fs, fill=WHITE, stroke_width=4, stroke_fill=(0, 0, 0, 180))
+        if small: d.text(((w - sw) / 2, 0), small, font=fs, fill=WHITE, stroke_width=6, stroke_fill=(0, 0, 0, 255))
         col = YELLOW if s.get("color", "yellow") == "yellow" else WHITE
-        d.text(((w - bw) / 2, 50 if small else 0), big, font=fb, fill=col, stroke_width=8, stroke_fill=(0, 0, 0, 200))
+        d.text(((w - bw) / 2, 50 if small else 0), big, font=fb, fill=col, stroke_width=9, stroke_fill=(0, 0, 0, 255))
         if s.get("plate"):   # dark rounded plate so the keyword reads on stripes / bright B-roll
             pw, ph = im.width + 40, im.height + 30
             pl = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
@@ -777,6 +779,9 @@ def _pattern(kind):
         for i in range(H_):
             k = i / H_; d.line([(0, i), (W, i)], fill=(int(255 * (1 - k) + 255 * k), int(200 * (1 - k) + 140 * k), int(61 * (1 - k) + 40 * k), 255))
         for x in range(-H_, W, 90): d.line([(x, 0), (x + H_, H_)], fill=(255, 255, 255, 40), width=26)
+    elif kind == "navy":
+        for i in range(H_):
+            k = i / H_; d.line([(0, i), (W, i)], fill=(int(20 + 30 * k), int(40 + 60 * k), int(90 + 80 * k), 255))
     elif kind == "ink":
         im = Image.new("RGBA", (W, H_), (22, 54, 44, 255))
     PATTERNS[kind] = im
@@ -798,12 +803,13 @@ class PopBackground:      # background swap behind you (needs mattes) + white ou
         c.alpha_composite(bg)
     def outline_draw(self, c, mt, t):
         if not self.active(t) or not self.s.get("outline", True): return
-        # 6 Dec 2026: ring from a smoothed hard contour, so it sits exactly on the hair edge (no gap, no jaggies)
-        from PIL import ImageFilter as _IF
-        hard = mt.convert("L").filter(_IF.GaussianBlur(2.5)).point(lambda v: 255 if v > 90 else 0)
-        big = rank_filter(hard, 15, "max")
-        ring = Image.fromarray(np.clip(np.asarray(big, np.int16) - np.asarray(hard, np.int16), 0, 255).astype(np.uint8)).filter(_IF.GaussianBlur(1.0))
-        white = Image.new("RGBA", (W, H_), (255, 255, 255, 255)); c.paste(white, (0, 0), ring)
+        # 8 Dec 2026: round outline (blur-grown, not a square max filter) so the head keeps its real shape
+        import cv2 as _cv
+        m = np.asarray(mt.convert("L"), np.float32) / 255
+        grown = _cv.GaussianBlur(m, (0, 0), 7)
+        ring = np.clip(((grown > 0.12).astype(np.float32) - (m > 0.5)) , 0, 1)
+        ring = _cv.GaussianBlur(ring, (0, 0), 1.0)
+        c.paste(Image.new("RGBA", (W, H_), (255, 255, 255, 255)), (0, 0), Image.fromarray((ring * 255).astype(np.uint8)))
         if self.s.get("doodles", True):
             d = ImageDraw.Draw(c); ph = (t - self.s["from"]) * 4
             for (x, y, r) in ((180, 380, 40), (900, 330, 34), (860, 900, 28)):
@@ -832,13 +838,21 @@ class MinimalCaptions:    # C5 small clean captions, current word underlined (re
         self.y = y; self.f = font(size, "semi"); self.hide = hide; self.pages = H["Captions"](groups, y, size, max_words).pages
     def draw(self, c, t):
         if any(a <= t <= b for a, b in self.hide): return
+        y0 = self.y
+        for a, b, yy in getattr(self, "y_win", ()):
+            if a <= t <= b: self.y = yy
+        try:
+            self._draw(c, t)
+        finally:
+            self.y = y0
+    def _draw(self, c, t):
         for ws, ts, end in self.pages:
             if ts[0] <= t < end + 0.04:
                 d = ImageDraw.Draw(c); sp = d.textlength(" ", font=self.f)
                 widths = [d.textlength(w, font=self.f) for w in ws]; x = (W - sum(widths) - sp * (len(ws) - 1)) / 2
                 active = max([i for i, s in enumerate(ts) if s <= t] or [-1])
                 for i, w in enumerate(ws):
-                    d.text((x, self.y), w, font=self.f, fill=WHITE, stroke_width=3, stroke_fill=(0, 0, 0, 170))
+                    d.text((x, self.y), w, font=self.f, fill=WHITE, stroke_width=6, stroke_fill=(0, 0, 0, 255))
                     if i == active:
                         d.rounded_rectangle([x, self.y + self.f.size * 1.18, x + widths[i], self.y + self.f.size * 1.18 + 7], 3, fill=YELLOW)
                     x += widths[i] + sp

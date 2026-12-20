@@ -58,7 +58,8 @@ def main():
     rule("sticker_limit", len(stk) <= 2, f"K clip-art: max 2 per reel (got {len(stk)})", spec)
     for st in stk:
         y, x = st.get("y", 900), st.get("x", 170)
-        rule("sticker_place", 1000 <= y <= 1250 and (x <= 200 or x >= 880),
+        # 8 Dec 2026, his rule: nothing on his face -> stickers sit above his head (y <= 400, at a side)
+        rule("sticker_place", (y <= 400 or 1000 <= y <= 1250) and (x <= 200 or x >= 880),
              f"sticker {st.get('kind')} at x {x}, y {y}: shoulder height only (y 1000-1250, x <= 200 or >= 880)", spec)
     rule("shakes", len(spec.get("shakes", [])) <= 1, "max ONE shake hit per reel", spec)
     rule("lufs", spec.get("lufs") == -14, "lufs must be -14", spec)
@@ -69,7 +70,8 @@ def main():
          f"caption_style.style must be \"minimal\" (C5: white text, yellow underline on active word). "
          f"Got \"{cs.get('style')}\". pop/karaoke/accent boxes are NOT Energy v3", spec)
     rule("caption_size", cs.get("size") in (48, 52), f"caption size 52 (48 only if a line overflows); got {cs.get('size')}", spec)
-    rule("caption_y", cs.get("y") == 1480 or bool([e for e in spec.get("effects", []) if e.get("type") == "split"]),
+    rule("caption_y", cs.get("y") == 1480 or (spec.get("face_box") and cs.get("y", 0) < spec["face_box"][0] - 40)
+         or bool([e for e in spec.get("effects", []) if e.get("type") == "split"]),
          f"caption y must be 1480; got {cs.get('y')}", spec)
     rule("caption_words", 3 <= cs.get("max_words", 0) <= 5, f"max_words 4-5; got {cs.get('max_words')}", spec)
     rule("captions", len(caps) >= 3, "captions missing", spec)
@@ -126,13 +128,17 @@ def main():
         y, t = k.get("y", 1330), k.get("at", k.get("from", 0))
         if in_split(t):
             continue                                   # split screen / B-roll: no face under it (TMAY 16 Nov, approved)
+        if spec.get("face_box"):                       # 8 Dec 2026: the framing states where his face is (30-Day framed3)
+            fa, fb = spec["face_box"]
+            rule("keyword_face", not (fa - 50 <= y <= fb), f"keyword \"{k.get('big')}\" at y {y} lands on the FACE (face box ~y {fa}-{fb})", spec)
+            continue
         if cam:
             rule("keyword_face", not (860 <= y <= 1560),
                  f"keyword \"{k.get('big')}\" at y {y} lands on the FACE (webcam face box ~y 900-1550). Use y 700", spec)
             continue
         rule("keyword_face", not (380 <= y <= 1250),
              f"keyword \"{k.get('big')}\" at y {y} lands on the FACE (face box ~y 450-1250). Use y 1330", spec)
-        rule("keyword_y", abs(y - 1330) <= 40, f"keyword y should be 1330 (got {y} for {k.get('big')})", spec, warn=True)
+        rule("keyword_y", min(abs(y - 1560), abs(y - 340)) <= 40, f"keyword y should be 1560 below the chin (or 340 above the head) (got {y} for {k.get('big')})", spec, warn=True)
     for e in els:
         if e.get("type") == "typing_box":
             rule("typing_key", "type" not in {k for k in e if k != "type"} and "type_dur" in e,
