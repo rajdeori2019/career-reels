@@ -328,21 +328,28 @@
    "text": "Aapka jawab comment karo, main bataunga recruiter kya sochta hai."
   }
  ],
- "cover_text": "IS 1 LINE SE *OFFER* GAYA",
+ "cover_text": "“NAHI SIR” VS 1 SAWAAL. KAUNSA SAWAAL?",
  "elements": [
   {
-   "type": "cover_card",
-   "text": "IS 1 LINE SE *OFFER* GAYA",
+   "type": "cover_stack",
+   "vs": [
+    "“NAHI SIR”",
+    "1 SAWAAL"
+   ],
+   "result": "KAUNSA SAWAAL?",
+   "result_style": "question",
+   "size": 1.35,
    "from": 27.61,
    "to": 30.83,
-   "y": 205
+   "y": 110,
+   "result_y": 1330
   },
   {
    "type": "keyword",
    "small": "aap kuch aur bolte ho",
    "big": "HR SUNTA HAI",
-   "at": 29.97,
-   "dur": 1.6,
+   "at": 30.77,
+   "dur": 1.0,
    "y": 1330,
    "size": 110,
    "color": "yellow"
@@ -744,5 +751,14 @@
  "approvals": {
   "gate1": "6 Dec 2026: no background change; only the approved style sheet; every angle about 3 s; more colour, motion graphics, SFX, VFX; cut every retake",
   "gate2": "2026-12-06 auto (30-Day System)"
+ },
+ "cover": {
+  "vs": [
+   "“NAHI SIR”",
+   "1 SAWAAL"
+  ],
+  "result": "KAUNSA SAWAAL?",
+  "result_style": "question",
+  "size": 1.35
  }
 }

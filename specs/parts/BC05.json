@@ -1,0 +1,29 @@
+{
+ "id": "BC05",
+ "kind": "cta",
+ "lines": [
+  {
+   "islands": [
+    [
+     8.81,
+     11.17
+    ]
+   ],
+   "text": "Comment karo TOOLKIT,"
+  },
+  {
+   "islands": [
+    [
+     12.26,
+     15.74
+    ]
+   ],
+   "text": "main aapko ek free AI Career Toolkit bhejta hoon."
+  }
+ ],
+ "comment_keyword": {
+  "line": 0,
+  "keyword": "TOOLKIT"
+ },
+ "approved": "pending (Claude, 8 Dec 2026, recipe; check vs Groq per-piece transcript)"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "BC07",
+ "kind": "cta",
+ "lines": [
+  {
+   "islands": [
+    [
+     15.45,
+     16.72
+    ]
+   ],
+   "text": "Comment karo SALARY,"
+  },
+  {
+   "islands": [
+    [
+     18.83,
+     19.79
+    ],
+    [
+     20.07,
+     24.21
+    ]
+   ],
+   "text": "aur main aapko Indian Salary Negotiation Playbook ka link DM karta hoon."
+  }
+ ],
+ "comment_keyword": {
+  "line": 0,
+  "keyword": "SALARY"
+ },
+ "approved": "pending (Claude, 8 Dec 2026, recipe; check vs Groq per-piece transcript)"
+}
