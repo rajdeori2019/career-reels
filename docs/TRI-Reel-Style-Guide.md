@@ -180,6 +180,25 @@ The feel of the whole video.
 
 ---
 
+## New styles (19-20 Dec 2026)
+
+Seven of these are **Proven**: they are in the five Interview Ready Sprint Meta ads that Prafulla approved on 20 Dec 2026 (`Video editing with Claude\Output Files\Interview Sprint Ads\`). They were ported into the Career Reels engine on 20 Dec 2026 (`tools/career_styles3.py`) and tested on stills through the engine in both real-room and navy mode; no daily reel has used them yet. In a spec: `effects` types `vcam` (M4), `mood` (G2), `side` (L5), `two_screens` (L6), `slide_head` (L7), `frame_pop` (H8), `broll_behind` (R5); `elements` types `side_list`, `slide`, `mock_email`. All except `vcam` and `mood` need person mattes over their window. **Test** = not in any reel yet.
+
+| Code | Style | What it does | Best for | Status |
+|---|---|---|---|---|
+| **M4** | Virtual Camera B | A closer, off-centre shot with a slight 3D tilt and a shifted background. Reads as a tighter shot, not a true second camera. | A change of shot on one-camera footage | Proven (ads A-E) |
+| **M5** | Multicam Switch | Real angle changes: a second phone at 30-45 degrees, or AI re-angled clips (Google Flow Omni, Seedance, Runway Aleph). `multicam.py` syncs every angle to the main take by sound, cuts on speech pauses and always keeps the main take's audio. An angle whose speech or timing does not match is refused. | Every talking reel (his 19 Dec decision: real angle switches on all reels) | Test (tool tested on a simulated second angle only) |
+| **L5** | Side Layout | You on the left, steps or chips stacked on the right. | Lists and numbered steps | Proven (ads A, C, E) |
+| **L6** | Two Screens | You on top, an auto-built generic mockup (email, chat, document) below that matches the line you are saying. | Quoted emails and messages | Proven (ad D) |
+| **L7** | Presentation + Circle Head | A full-screen slide with title and ticks, you in a circle in the corner. | Teaching beats, frameworks | Proven (ads A-E) |
+| **R5** | B-Roll Behind You | You stay in front as a cut-out, the B-roll plays behind you with a white outline. | Scene-setting lines | Proven (ad C) |
+| **G2** | Mood Grade | The colour follows the script: cool and dark on the problem, warm and bright on the fix. | Problem to solution turns | Proven (ads A-E) |
+| **H8** | Pop-Out Of A Frame | You sit inside a framed card on a pattern and your head breaks out above the frame. | Hooks, STOP moments | Proven (ads A, E) |
+
+**Meta ads placement (19 Dec 2026):** for paid ads all text sits between y 1000 and y 1248 on the chest (keyword slam centre y 1118, typing box y 1100, build card top y 985, captions y 1178), because Meta's ad interface covers the bottom of the frame. No top headers and no behind-head words when the head fills the top: put the step number in the keyword's small line instead. Mockups in ads stay generic and unbranded.
+
+---
+
 ## Reference reels
 
 Put reels you want to copy (pace, caption look, hook style) in the `References` folder, or paste the link. Tell Claude: "Match the pace and caption style of the reel in References." Claude copies the feel, never the other creator's words, music or branding.
@@ -188,4 +207,4 @@ Put reels you want to copy (pace, caption look, hook style) in the `References` 
 
 Some style ideas build on public creator style packs by @brand.nat and @meghanachandani_.
 
-*61 styles (54 Proven, 7 Ready) · 8 reel types*
+*68 styles (61 Proven, 7 Ready) + 1 on test (M5) · 8 reel types*

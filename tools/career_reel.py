@@ -491,6 +491,8 @@ def behind_windows(spec):
         if b.get("behind"): win.append((b["at"], b["at"] + b.get("dur", 0.8) + 0.2))
     for e in spec.get("elements", []):
         if e.get("type") in ("pop_bg", "serif_title"): win.append((e["from"], e["to"] + 0.3))
+    for fx in spec.get("effects", []):                 # career_styles3 layouts cut the speaker out, so they need mattes too
+        if fx.get("type") in ("side", "two_screens", "slide_head", "frame_pop", "broll_behind"): win.append((fx["from"], fx["to"] + 0.3))
     return win
 
 
@@ -502,6 +504,10 @@ def styles2():
         _sys.path.insert(0, str(Path(__file__).parent))
         _S2 = importlib.import_module("career_styles2")
         ns = dict(globals()); ns["H_"] = H; _S2.setup(ns)
+        try:                                           # 20 Dec 2026: styles approved in the Meta ads (M4 G2 L5 L6 L7 H8 R5)
+            importlib.import_module("career_styles3").install(_S2)
+        except ImportError:
+            pass
     return _S2
 
 
@@ -733,8 +739,16 @@ def compose(spec, els, t, frame):
             zf = np.asarray(bg_replace(Image.fromarray(zf).convert("RGBA"), _m, bgr).convert("RGB")); _bg_done = True
     br = spec["_broll"].frame(t, zf) if spec.get("_broll") else None
     arr = br if br is not None else zf
+    if spec.get("effects"):                            # career_styles3: hand the zoomed matte and the background choice to the effects
+        _c = spec["_ctx"]; _c.bg_done = False; _c.matte = None; _c.bgspec = bgr
+        _m3 = spec["_mattes"].get(t) if spec.get("_mattes") else None
+        if _m3 is not None:
+            _m3 = Image.fromarray(apply_zoom(np.stack([np.asarray(_m3)] * 3, -1), z, ox, oy)[..., 0])
+            if dx or dy: _m3 = _m3.transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy), Image.BILINEAR)
+            _c.matte = _m3
     for fx in spec.get("effects", []):
         arr = styles2().EFFECTS[fx["type"]](arr, t, fx, spec["_ctx"])
+    if spec.get("effects") and spec["_ctx"].bg_done: _bg_done = True     # the layout already placed its own background
     en = spec.get("energy", {})
     if en.get("cut_flash") and br is None:
         for st in spec.get("_cuts", []):

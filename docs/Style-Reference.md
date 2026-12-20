@@ -53,5 +53,14 @@ Every Proven style below has a real frame from one of Prafulla's approved reels.
 | M1 | Punch-In Cuts | Referral Job Link reel | [M1.jpg](style-frames/M1.jpg) |
 | M3 | Graphics-Led Energy | Naukri Headline reel | [M3.jpg](style-frames/M3.jpg) |
 | G1 | Bright Warm Grade | Referral Job Link reel | [G1.jpg](style-frames/G1.jpg) |
+| H8 | Pop-Out Of A Frame | Interview Sprint ad A (Expected CTC) | [H8.jpg](style-frames/H8.jpg) |
+| L5 | Side Layout | Interview Sprint ad A (Expected CTC) | [L5.jpg](style-frames/L5.jpg) |
+| L6 | Two Screens | Interview Sprint ad D (Final round) | [L6.jpg](style-frames/L6.jpg) |
+| L7 | Presentation + Circle Head | Interview Sprint ad A (Expected CTC) | [L7.jpg](style-frames/L7.jpg) |
+| R5 | B-Roll Behind You | Interview Sprint ad C (Resume 30 seconds) | [R5.jpg](style-frames/R5.jpg) |
+| M4 | Virtual Camera B | Interview Sprint ad A (Expected CTC) | [M4.jpg](style-frames/M4.jpg) |
+| G2 | Mood Grade | Interview Sprint ad D (Final round) | [G2.jpg](style-frames/G2.jpg) |
 
 No frame yet: H1 Question Pill, C2 Keywords Only, X1 Whip Flash and K4 Resume Page are Proven but shown as drawings; S1 Light SFX, S2 Music Bed and A1 Clean Voice are sound-only. Ready (drawing only, not in a posted reel): H7, C3, C4, M2, R4, E4, X5. A Ready style becomes Proven after it appears in a reel Prafulla approves; then add its frame here and in the guide.
+
+Added 20 Dec 2026: H8, L5, L6, L7, R5, M4 and G2 come from the five Interview Sprint Meta ads approved on 20 Dec 2026 (ad layout, text inside Meta's safe zone). M5 Multicam Switch is on test and has no frame.

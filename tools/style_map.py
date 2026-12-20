@@ -108,6 +108,8 @@ def detect(spec):
     if _fx(spec, "split"): found.add("L2")
     if _fx(spec, "spotlight"): found.add("X3")
     if _fx(spec, "glitch"): found.add("X4")
+    for code, typ in {"M4": "vcam", "G2": "mood", "L5": "side", "L6": "two_screens", "L7": "slide_head", "H8": "frame_pop", "R5": "broll_behind"}.items():
+        if _fx(spec, typ): found.add(code)                                   # career_styles3 (20 Dec 2026)
     for b in spec.get("broll", []) + _fx(spec, "split"):
         tag = str(b.get("style", "")).upper(); path = str(b.get("clip", ""))
         if tag in ("R2", "R3"): found.add(tag)
